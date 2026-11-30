@@ -369,7 +369,7 @@
             .day-toggle[aria-expanded="true"]::after {content:'−';}
         }
 
-        /* ================= تقارير الكاشير وتنسيق طباعة A4 PDF ================= */
+        /* ================= تقارير الكاشير وتنسيق طباعة / حفظ PDF (A4) ================= */
         #cashier-reports { font-variant-numeric: tabular-nums; }
         .cashier-report-filters {
             display: grid;
@@ -642,6 +642,31 @@
             #day_table {min-width:0!important;font-size:8pt;}
             #day_table tr {break-inside:avoid;}
         }
+    
+        .operator {margin:0 0 16px;color:#475569;font-size:.92rem}
+        .operator strong {color:var(--dark);margin-inline-start:.5em}
+        #close_hint {padding:10px 14px;background:#eef2ff;border-inline-start:3px solid var(--primary);border-radius:6px}
+        .cash-review {margin:0 0 12px}
+        #cash_details summary {cursor:pointer;color:var(--primary);font-weight:700;padding:8px 0}
+        .btn-pdf-a4 {background:#334155;box-shadow:none}
+        .btn-pdf-a4:hover {background:#1e293b}
+        .page table {font-variant-numeric:tabular-nums}
+        #day_table :is(td,th),#crep_day_table :is(td,th) {text-align:start}
+        .page :is(h3,i,td,dd,p,span).text-danger {color:#475569!important}
+        @media screen and (min-width:1100px) {
+            #sales-form {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr);align-items:start;gap:24px}
+            .close-settlement {position:sticky;top:16px}
+            .close-entry :is(.grid-4,.grid-5) {grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+        @media screen and (max-width:768px) {
+            #day_table tbody tr,#crep_day_table tbody tr,#crep_day_table tfoot tr {margin:6px 0 12px;padding:10px;border:1px solid var(--border);border-radius:12px;background:white}
+            .day-toggle::after {content:'التفاصيل ＋'}
+            .day-toggle[aria-expanded="true"]::after {content:'إخفاء −'}
+            #crep_day_table,#crep_day_table :is(tbody,tfoot,tr) {display:block;min-width:0;width:100%}
+            #crep_day_table thead,#crep_day_table td {display:none}
+            #crep_day_table tbody td:first-child,#crep_day_table tbody td:nth-child(2),#crep_day_table tbody td:nth-child(9),#crep_day_table tr.expanded td,#crep_day_table tfoot td:not(:last-child) {display:flow-root;text-align:end;border:0;padding:6px}
+            #crep_day_table td[data-label]:not(:first-child)::before,#crep_day_table tfoot td[data-label]:not(:first-child)::before {content:attr(data-label);float:inline-start;color:#475569}
+        }
     </style>
 </head>
 <body>
@@ -757,8 +782,10 @@
             <!-- ================= إغلاق المبيعات ================= -->
             <section id="daily-sales" class="page">
                 <h2 class="page-title"><i class="fas fa-cash-register text-primary"></i> تسجيل وإغلاق مبيعات اليوم</h2>
-                <div class="form-container" style="max-width: 900px;">
+                <div class="form-container" style="max-width: 1180px;">
                     <form id="sales-form">
+                        <div class="close-entry">
+                        <p class="operator">الكاشير الحالي <strong id="close_operator"></strong></p>
                         <div class="close-context">
                             <div class="form-group"><label for="sales_date">تاريخ التقفيل</label><input type="date" id="sales_date" required></div>
                             <div class="form-group"><label for="close_scope">نوع التقفيل</label><select id="close_scope"><option value="personal">تقفيل مبيعاتي</option><option value="all">تقفيل كلي لليوم</option></select></div>
@@ -784,17 +811,20 @@
                             <div class="form-group"><label for="sales_discount">خصم العروض</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_discount" value="0" style="text-align: right;"></div>
                         </div>
                         
+                        </div>
+                        <div class="close-settlement">
                         <section class="cash-review" aria-labelledby="cash_review_title">
                             <h3 id="cash_review_title">ملخص الصندوق</h3>
-                            <dl class="cash-lines">
+                            <details id="cash_details" open><summary>تفاصيل احتساب النقد</summary><dl class="cash-lines">
                                 <div><dt>صرفيات صندوق الكاشير</dt><dd id="cashier_deductions_today">0 د.ع</dd></div>
                                 <div><dt>صافي نقد اليوم بعد الاستقطاعات</dt><dd id="expected_cash_result">0 د.ع</dd></div>
                                 <div><dt>رصيد الافتتاح من اليوم السابق</dt><dd id="opening_float">0 د.ع</dd></div>
-                            </dl>
+                            </dl></details>
                             <div class="form-group"><label for="carry_out">المبلغ المدور لليوم التالي (د.ع)</label><input id="carry_out" type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" value="0" aria-describedby="carry_error" style="text-align: right;"><small id="carry_error" role="status"></small></div>
                             <div class="handover"><span>النقد المطلوب تسليمه</span><strong id="handover_cash">0 د.ع</strong></div>
                         </section>
                         <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span id="save_close_label">حفظ التقفيل</span></button>
+                        </div>
                     </form>
                 </div>
             </section>
@@ -888,7 +918,7 @@
                                 <datalist id="employees-list"></datalist>
                             </div>
                             <div class="form-group"><label>المبلغ (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="adv_amount" required placeholder="مثال: 50,000" style="text-align: right;"></div>
-                            <button type="submit" class="btn-primary" style="background: var(--warning); color: #000;"><i class="fas fa-plus"></i> تسجيل السحب</button>
+                            <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> تسجيل السحب</button>
                         </form>
                     </div>
                     
@@ -950,7 +980,7 @@
                                 <datalist id="suppliers-list"></datalist>
                             </div>
                             <div class="form-group"><label>قيمة الفاتورة (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="pur_total" required placeholder="مثال: 100,000" style="text-align: right;"></div>
-                            <button type="submit" class="btn-primary" style="background: var(--danger);"><i class="fas fa-plus"></i> إضافة الدين للمجهز</button>
+                            <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> إضافة الدين للمجهز</button>
                         </form>
                     </div>
                     
@@ -968,7 +998,7 @@
                             </div>
                             <div class="form-group"><label>المجهز (المطلوب له)</label><select id="debt_supplier" required></select></div>
                             <div class="form-group"><label>المبلغ المسدد (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="debt_amount" required placeholder="مثال: 25,000" style="text-align: right;"></div>
-                            <button type="submit" class="btn-primary" style="background: var(--success);"><i class="fas fa-check"></i> تسديد وتسجيل كصرفية</button>
+                            <button type="submit" class="btn-primary"><i class="fas fa-check"></i> تسديد وتسجيل كصرفية</button>
                         </form>
                     </div>
                 </div>
@@ -1020,12 +1050,10 @@
             <section id="cashier-reports" class="page">
                 <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                     <h2 class="page-title" style="margin-bottom: 0;"><i class="fas fa-file-invoice text-primary"></i> تقارير الترحيل وتقفيل المبيعات (الخاصة بالكاشير)</h2>
-                    <button type="button" class="btn-pdf-a4" id="btn-print-cashier-a4" onclick="printCashierReportA4()">
-                        <i class="fas fa-file-pdf"></i> طباعة / حفظ PDF (A4)
-                    </button>
                 </div>
 
                 <div class="form-container no-print">
+                    <p class="operator">تقرير الكاشير <strong id="print_operator"></strong></p>
                     <div class="cashier-report-filters">
                         <div class="form-group">
                             <label for="crep_date_from">من تاريخ</label>
@@ -1038,8 +1066,8 @@
                         <button type="button" class="btn-primary" id="btn-generate-cashier-report" style="margin: 0; width: auto; padding: 12px 24px;">
                             <i class="fas fa-sync-alt"></i> تحديث التقرير
                         </button>
-                        <button type="button" class="btn-pdf-a4" onclick="printCashierReportA4()" style="margin: 0;">
-                            <i class="fas fa-print"></i> طباعة A4 PDF
+                        <button type="button" class="btn-pdf-a4" id="btn-print-cashier-a4" onclick="printCashierReportA4()" style="margin: 0;">
+                            <i class="fas fa-print"></i> طباعة / حفظ PDF (A4)
                         </button>
                     </div>
                     <div class="cashier-quick-ranges">
@@ -1588,7 +1616,12 @@
         let state = { salesRecords: [], expenses: [], purchasesHistory: [], debts: {}, categories: [], employees: {} };
         let selectedEmployeeForStatement = ''; let selectedSupplierForStatement = ''; let currentUser = null;
         
-        const formatCurrency = (num) => new Intl.NumberFormat('en-US').format(num) + ' د.ع';
+        const closeMobile = window.matchMedia('(max-width: 768px)');
+        const setCashDetails = () => { document.getElementById('cash_details').open = !closeMobile.matches; };
+        closeMobile.addEventListener('change', setCashDetails);
+        setCashDetails();
+        const reportNumber = new Intl.NumberFormat('ar-IQ-u-nu-arab');
+        const formatCurrency = (num) => reportNumber.format(num) + ' د.ع';
 
         // ================= التنسيق الآني للأرقام بالفارزة (1,000 / 10,000 / 100,000) =================
         function normalizeDigits(str) {
@@ -1736,6 +1769,8 @@
             const supStmtEl = document.getElementById('supplier-statement-container');
             if (supStmtEl) supStmtEl.style.display = 'none';
             document.getElementById('logged-user-name').textContent = currentUser.username;
+            document.getElementById('close_operator').textContent = currentUser.username;
+            document.getElementById('print_operator').textContent = currentUser.username;
             
             if (currentUser.role === 'admin') {
                 document.getElementById('reports-link').style.display = 'block';
@@ -2371,7 +2406,7 @@
             }
             const calculatedNetCash = sTotal - appsTotal - deductions - selectedDayCashierExp;
             const opening = openingCash(selectedSalesDate, key);
-            document.getElementById('save_close_label').textContent = key ? 'حفظ تقفيل ' + ownerName : 'حفظ التقفيل الكلي لليوم';
+            document.getElementById('save_close_label').textContent = key === String(currentUser.id) ? 'حفظ تقفيل مبيعاتي' : key ? 'حفظ تقفيل ' + ownerName : 'حفظ التقفيل الكلي لليوم';
             const available = Math.max(0, opening + calculatedNetCash);
             const rawCarry = normalizeDigits(carryInput.value).replace(/,/g, '').trim();
             const amount = rawCarry === '' ? 0 : Number(rawCarry);
@@ -2776,11 +2811,11 @@
             this.setAttribute('aria-expanded', String(open));
             this.textContent = open ? 'إخفاء تفاصيل المبيعات والاستقطاعات' : 'عرض تفاصيل المبيعات والاستقطاعات';
         });
-        document.getElementById('scope_days').addEventListener('click', event => {
+        document.querySelectorAll('#scope_days, #crep_days_tbody').forEach(body => body.addEventListener('click', event => {
             const button = event.target.closest('.day-toggle');
             if (button) button.setAttribute('aria-expanded', String(button.closest('tr').classList.toggle('expanded')));
-        });
-        // ================= تقارير الكاشير الخاصة (تفاصيل الترحيل وتقفيل المبيعات + طباعة A4 PDF) =================
+        }));
+        // ================= تقارير الكاشير الخاصة (تفاصيل الترحيل وتقفيل المبيعات + طباعة / حفظ PDF (A4)) =================
         function formatPrintTimestamp() {
             const now = new Date();
             const pad = n => String(n).padStart(2, '0');
@@ -2891,23 +2926,23 @@
                 if (row) totals.handover += handoverDay;
 
                 const appsParts = [];
-                if (toters) appsParts.push('توترز: ' + new Intl.NumberFormat('en-US').format(toters));
-                if (talabaty) appsParts.push('طلباتي: ' + new Intl.NumberFormat('en-US').format(talabaty));
-                if (baly) appsParts.push('بلي: ' + new Intl.NumberFormat('en-US').format(baly));
+                if (toters) appsParts.push('توترز: ' + reportNumber.format(toters));
+                if (talabaty) appsParts.push('طلباتي: ' + reportNumber.format(talabaty));
+                if (baly) appsParts.push('بلي: ' + reportNumber.format(baly));
 
                 const epayParts = [];
-                if (epay) epayParts.push('إلكتروني: ' + new Intl.NumberFormat('en-US').format(epay));
-                if (superqi) epayParts.push('سوبر كي: ' + new Intl.NumberFormat('en-US').format(superqi));
+                if (epay) epayParts.push('إلكتروني: ' + reportNumber.format(epay));
+                if (superqi) epayParts.push('سوبر كي: ' + reportNumber.format(superqi));
 
                 const dedParts = [];
-                if (returns) dedParts.push('مرتجع: ' + new Intl.NumberFormat('en-US').format(returns));
-                if (canceled) dedParts.push('إلغاء: ' + new Intl.NumberFormat('en-US').format(canceled));
-                if (delivery) dedParts.push('توصيل: ' + new Intl.NumberFormat('en-US').format(delivery));
-                if (discount) dedParts.push('خصم: ' + new Intl.NumberFormat('en-US').format(discount));
+                if (returns) dedParts.push('مرتجع: ' + reportNumber.format(returns));
+                if (canceled) dedParts.push('إلغاء: ' + reportNumber.format(canceled));
+                if (delivery) dedParts.push('توصيل: ' + reportNumber.format(delivery));
+                if (discount) dedParts.push('خصم: ' + reportNumber.format(discount));
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight: 700; white-space: nowrap;">${escapeHtmlStr(date)}${row ? '' : '<span class="crep-cell-sub" style="color: var(--warning);">بدون تقفيل</span>'}</td>
+                    <td style="font-weight: 700; white-space: nowrap;"><span class="desktop-date">${escapeHtmlStr(date)}</span><button type="button" class="day-toggle" aria-expanded="false" aria-label="تفاصيل يوم ${escapeHtmlStr(date)}">${escapeHtmlStr(date)}</button>${row ? '' : '<span class="crep-cell-sub" style="color: var(--warning);">بدون تقفيل</span>'}</td>
                     <td style="font-weight: 700;">${formatCurrency(total)}</td>
                     <td>${formatCurrency(appsSum)}${appsParts.length ? `<span class="crep-cell-sub">${appsParts.join(' · ')}</span>` : ''}</td>
                     <td>${formatCurrency(epaySum)}${epayParts.length ? `<span class="crep-cell-sub">${epayParts.join(' · ')}</span>` : ''}</td>
@@ -2920,11 +2955,14 @@
                     </td>
                     <td class="${row ? 'text-success' : ''}" style="font-weight: 800;">${row ? formatCurrency(handoverDay) : 'بانتظار التقفيل'}</td>
                     <td class="no-print">
-                        <button type="button" class="btn-small" style="background: #dc2626;" onclick="printCashierReportA4('${escapeHtmlStr(date)}')" title="طباعة ترحيل هذا اليوم فقط بصيغة PDF بحجم A4">
+                        <button type="button" class="btn-small" style="background: var(--primary);" onclick="printCashierReportA4('${escapeHtmlStr(date)}')" title="طباعة ترحيل هذا اليوم فقط بصيغة PDF بحجم A4">
                             <i class="fas fa-file-pdf"></i> A4
                         </button>
                     </td>
                 `;
+                Array.from(tr.cells).forEach((cell, index) => {
+                    cell.dataset.label = document.getElementById('crep_day_table').tHead.rows[0].cells[index].textContent;
+                });
                 tbody.appendChild(tr);
             }
 
@@ -2947,6 +2985,9 @@
                 `;
             }
 
+            if (tfoot.rows.length) Array.from(tfoot.rows[0].cells).forEach((cell, index) => {
+                cell.dataset.label = document.getElementById('crep_day_table').tHead.rows[0].cells[index].textContent;
+            });
             // تعبئة جدول صرفيات صندوق الكاشير
             const expTbody = document.getElementById('crep_expenses_tbody');
             expTbody.innerHTML = '';
