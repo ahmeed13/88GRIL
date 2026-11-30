@@ -148,6 +148,7 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
         
         .form-container, .table-container { 
             background: var(--surface); padding: 25px; border-radius: var(--radius-lg); 
@@ -288,14 +289,14 @@
 
         /* ================= استجابة الشاشات الصغيرة ================= */
         @media (max-width: 992px) {
-            .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+            .grid-5, .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 768px) {
             #app-container { flex-direction: column; } 
             .sidebar { width: 100%; border-left: none; border-bottom: 1px solid var(--border); max-height: 200px; }
             .nav-links { display: flex; overflow-x: auto; padding: 10px; } 
             .nav-links li { margin: 0 5px 0 0; white-space: nowrap; }
-            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } 
+            .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; } 
             .filter-bar { flex-direction: column; align-items: stretch; }
             .topbar { padding: 15px; }
             .page { padding: 15px; }
@@ -367,6 +368,274 @@
             .day-toggle::after {content:'＋';}
             .day-toggle[aria-expanded="true"]::after {content:'−';}
         }
+
+        /* ================= تقارير الكاشير وتنسيق طباعة A4 PDF ================= */
+        #cashier-reports { font-variant-numeric: tabular-nums; }
+        .cashier-report-filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 14px;
+            align-items: end;
+        }
+        .cashier-report-filters .form-group { margin: 0; }
+        .cashier-quick-ranges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+        .cashier-quick-btn {
+            background: var(--background);
+            color: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .cashier-quick-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #eef2ff;
+        }
+        .btn-pdf-a4 {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.98rem;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(220, 38, 38, 0.22);
+        }
+        .btn-pdf-a4:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+        .a4-report-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .a4-header-title h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .a4-header-title p {
+            font-size: 0.88rem;
+            color: var(--secondary);
+        }
+        .a4-header-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(150px, auto));
+            gap: 6px 22px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+        .a4-header-meta span { color: var(--secondary); }
+        .a4-header-meta strong { color: var(--dark); }
+
+        .crep-main-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .crep-main-cards > div {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        .crep-main-cards dt {
+            font-size: 0.88rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .crep-main-cards dd {
+            font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .crep-main-cards > div.crep-handover-card {
+            background: #e4f2ed;
+            border-color: #86efac;
+        }
+        .crep-main-cards > div.crep-handover-card dt,
+        .crep-main-cards > div.crep-handover-card dd {
+            color: #134638;
+        }
+
+        .crep-breakdown-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .crep-breakdown-box h3 {
+            font-size: 1.08rem;
+            color: var(--dark);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .crep-breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .crep-breakdown-grid > div {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .crep-breakdown-grid dt {
+            font-size: 0.82rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .crep-breakdown-grid dd {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .crep-cell-sub {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--secondary);
+            font-weight: 400;
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+        .a4-signatures {
+            display: none;
+        }
+
+        @media screen and (max-width: 992px) {
+            .cashier-report-filters { grid-template-columns: 1fr 1fr; }
+            .crep-main-cards, .crep-breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media screen and (max-width: 768px) {
+            .cashier-report-filters { grid-template-columns: 1fr; }
+            .a4-header-meta { grid-template-columns: 1fr; width: 100%; }
+            .crep-main-cards, .crep-breakdown-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #cashier-reports.active {
+                padding: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+            }
+            #cashier-reports .a4-report-header {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-top: 4px solid #4f46e5 !important;
+                padding: 10px 14px !important;
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+            }
+            #cashier-reports .a4-header-title h3 { font-size: 13pt !important; }
+            #cashier-reports .a4-header-title p { font-size: 8.5pt !important; }
+            #cashier-reports .a4-header-meta {
+                font-size: 8.5pt !important;
+                padding: 6px 10px !important;
+                gap: 4px 14px !important;
+            }
+            #cashier-reports .crep-main-cards {
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 8px !important;
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+            }
+            #cashier-reports .crep-main-cards > div {
+                padding: 8px 10px !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            #cashier-reports .crep-main-cards dt { font-size: 8pt !important; margin-bottom: 3px !important; }
+            #cashier-reports .crep-main-cards dd { font-size: 11pt !important; }
+            #cashier-reports .crep-breakdown-box {
+                padding: 10px 12px !important;
+                margin-bottom: 10px !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                page-break-inside: avoid !important;
+            }
+            #cashier-reports .crep-breakdown-box h3 { font-size: 10pt !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
+            #cashier-reports .crep-breakdown-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 6px !important;
+            }
+            #cashier-reports .crep-breakdown-grid > div {
+                padding: 6px 8px !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            #cashier-reports .crep-breakdown-grid dt { font-size: 7.5pt !important; margin-bottom: 2px !important; }
+            #cashier-reports .crep-breakdown-grid dd { font-size: 9pt !important; }
+            #cashier-reports .table-container {
+                padding: 10px 12px !important;
+                margin-bottom: 10px !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            #cashier-reports .table-container h3 { font-size: 10pt !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
+            #cashier-reports table { font-size: 8pt !important; margin-top: 4px !important; }
+            #cashier-reports thead { display: table-header-group !important; }
+            #cashier-reports tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+            #cashier-reports th, #cashier-reports td { padding: 5px 6px !important; }
+            #cashier-reports .crep-cell-sub { font-size: 6.8pt !important; }
+            #cashier-reports .a4-signatures {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                margin-top: 22px;
+                padding-top: 12px;
+                border-top: 1px dashed #94a3b8;
+                text-align: center;
+                font-size: 9pt;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            #cashier-reports .a4-sig-line {
+                margin-top: 28px;
+                border-bottom: 1px solid #334155;
+            }
+        }
+
         @media print {
             .report-detail {display:grid;}
             .daily-report,.daily-report>div {overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important;}
@@ -427,6 +696,7 @@
                     <li><a href="#" data-target="expenses"><i class="fas fa-file-invoice-dollar"></i> الصرفيات اليومية</a></li>
                     <li><a href="#" data-target="employees"><i class="fas fa-users"></i> السلف والرواتب</a></li>
                     <li><a href="#" data-target="purchases"><i class="fas fa-truck-loading"></i> المشتريات والديون</a></li>
+                    <li><a href="#" data-target="cashier-reports"><i class="fas fa-file-invoice"></i> تقارير الكاشير</a></li>
                 </ul>
                 <ul class="nav-links" style="border-top: 1px solid var(--border); flex: unset; margin-top: auto;">
                     <li id="reports-link" style="display: none;"><a href="#" data-target="reports" style="color: var(--primary);"><i class="fas fa-chart-line"></i> التقارير الشاملة</a></li>
@@ -495,22 +765,23 @@
                         </div>
                         <div id="archive_tools" hidden><button type="button" id="load_closing" class="btn-small">تحميل الترحيل المحفوظ للتعديل</button></div>
                         <small id="close_hint"></small>
-                        <div class="form-group"><label for="sales_total">المبيعات الكلية (د.ع)</label><input type="number" id="sales_total" required value="0"></div>
+                        <div class="form-group"><label for="sales_total">المبيعات الكلية (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_total" required value="0" style="text-align: right;"></div>
 
                         <span class="section-label"><i class="fas fa-mobile-alt"></i> تطبيقات التوصيل والدفع الإلكتروني (تُخصم من النقد)</span>
-                        <div class="grid-4">
-                            <div class="form-group"><label for="sales_toters">توترز</label><input type="number" id="sales_toters" value="0"></div>
-                            <div class="form-group"><label for="sales_talabaty">طلباتي</label><input type="number" id="sales_talabaty" value="0"></div>
-                            <div class="form-group"><label for="sales_baly">بلي</label><input type="number" id="sales_baly" value="0"></div>
-                            <div class="form-group"><label for="sales_epay">دفع إلكتروني</label><input type="number" id="sales_epay" value="0"></div>
+                        <div class="grid-5">
+                            <div class="form-group"><label for="sales_toters">توترز</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_toters" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_talabaty">طلباتي</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_talabaty" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_baly">بلي</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_baly" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_epay">دفع إلكتروني</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_epay" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_superqi">دفع سوبر كي</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_superqi" value="0" style="text-align: right;"></div>
                         </div>
 
                         <span class="section-label"><i class="fas fa-minus-circle"></i> مستقطعات أخرى من المبيعات (تُخصم من النقد)</span>
                         <div class="grid-4">
-                            <div class="form-group"><label for="sales_return">مرتجع مبيعات</label><input type="number" id="sales_return" value="0"></div>
-                            <div class="form-group"><label for="sales_canceled">إلغاء أوردر</label><input type="number" id="sales_canceled" value="0"></div>
-                            <div class="form-group"><label for="sales_delivery">أجور توصيل</label><input type="number" id="sales_delivery" value="0"></div>
-                            <div class="form-group"><label for="sales_discount">خصم العروض</label><input type="number" id="sales_discount" value="0"></div>
+                            <div class="form-group"><label for="sales_return">مرتجع مبيعات</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_return" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_canceled">إلغاء أوردر</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_canceled" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_delivery">أجور توصيل</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_delivery" value="0" style="text-align: right;"></div>
+                            <div class="form-group"><label for="sales_discount">خصم العروض</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" id="sales_discount" value="0" style="text-align: right;"></div>
                         </div>
                         
                         <section class="cash-review" aria-labelledby="cash_review_title">
@@ -520,7 +791,7 @@
                                 <div><dt>صافي نقد اليوم بعد الاستقطاعات</dt><dd id="expected_cash_result">0 د.ع</dd></div>
                                 <div><dt>رصيد الافتتاح من اليوم السابق</dt><dd id="opening_float">0 د.ع</dd></div>
                             </dl>
-                            <div class="form-group"><label for="carry_out">المبلغ المدور لليوم التالي (د.ع)</label><input id="carry_out" type="number" inputmode="numeric" min="0" step="1" value="0" aria-describedby="carry_error"><small id="carry_error" role="status"></small></div>
+                            <div class="form-group"><label for="carry_out">المبلغ المدور لليوم التالي (د.ع)</label><input id="carry_out" type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" value="0" aria-describedby="carry_error" style="text-align: right;"><small id="carry_error" role="status"></small></div>
                             <div class="handover"><span>النقد المطلوب تسليمه</span><strong id="handover_cash">0 د.ع</strong></div>
                         </section>
                         <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span id="save_close_label">حفظ التقفيل</span></button>
@@ -551,7 +822,7 @@
                                 <datalist id="categories-list"></datalist>
                                 <div id="exp_account_suggestions" class="priority-autocomplete-list no-print"></div>
                             </div>
-                            <div class="form-group"><label>المبلغ (د.ع)</label><input type="number" id="exp_amount" required min="1" style="font-weight: bold; color: var(--danger);"></div>
+                            <div class="form-group"><label>المبلغ (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="exp_amount" required placeholder="مثال: 10,000" style="font-weight: bold; color: var(--danger); text-align: right;"></div>
                             <div class="form-group"><label>الملاحظات / المستفيد</label><input type="text" id="exp_supplier" placeholder="تفاصيل إضافية (اختياري)"></div>
                             <button type="submit" class="btn-primary"><i class="fas fa-check"></i> حفظ الصرفية</button>
                         </form>
@@ -616,7 +887,7 @@
                                 <input list="employees-list" id="adv_employee" required placeholder="مثال: أحمد محمد" autocomplete="off">
                                 <datalist id="employees-list"></datalist>
                             </div>
-                            <div class="form-group"><label>المبلغ (د.ع)</label><input type="number" id="adv_amount" required min="1"></div>
+                            <div class="form-group"><label>المبلغ (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="adv_amount" required placeholder="مثال: 50,000" style="text-align: right;"></div>
                             <button type="submit" class="btn-primary" style="background: var(--warning); color: #000;"><i class="fas fa-plus"></i> تسجيل السحب</button>
                         </form>
                     </div>
@@ -678,7 +949,7 @@
                                 <input list="suppliers-list" id="pur_supplier" required placeholder="مثال: شركة اللحوم" autocomplete="off">
                                 <datalist id="suppliers-list"></datalist>
                             </div>
-                            <div class="form-group"><label>قيمة الفاتورة (د.ع)</label><input type="number" id="pur_total" required min="1"></div>
+                            <div class="form-group"><label>قيمة الفاتورة (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="pur_total" required placeholder="مثال: 100,000" style="text-align: right;"></div>
                             <button type="submit" class="btn-primary" style="background: var(--danger);"><i class="fas fa-plus"></i> إضافة الدين للمجهز</button>
                         </form>
                     </div>
@@ -696,7 +967,7 @@
                                 </div>
                             </div>
                             <div class="form-group"><label>المجهز (المطلوب له)</label><select id="debt_supplier" required></select></div>
-                            <div class="form-group"><label>المبلغ المسدد (د.ع)</label><input type="number" id="debt_amount" required min="1"></div>
+                            <div class="form-group"><label>المبلغ المسدد (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="debt_amount" required placeholder="مثال: 25,000" style="text-align: right;"></div>
                             <button type="submit" class="btn-primary" style="background: var(--success);"><i class="fas fa-check"></i> تسديد وتسجيل كصرفية</button>
                         </form>
                     </div>
@@ -745,6 +1016,164 @@
                 </div>
             </section>
 
+            <!-- ================= تقارير الكاشير الخاصة (الترحيل وتقفيل المبيعات) ================= -->
+            <section id="cashier-reports" class="page">
+                <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+                    <h2 class="page-title" style="margin-bottom: 0;"><i class="fas fa-file-invoice text-primary"></i> تقارير الترحيل وتقفيل المبيعات (الخاصة بالكاشير)</h2>
+                    <button type="button" class="btn-pdf-a4" id="btn-print-cashier-a4" onclick="printCashierReportA4()">
+                        <i class="fas fa-file-pdf"></i> طباعة / حفظ PDF (A4)
+                    </button>
+                </div>
+
+                <div class="form-container no-print">
+                    <div class="cashier-report-filters">
+                        <div class="form-group">
+                            <label for="crep_date_from">من تاريخ</label>
+                            <input type="date" id="crep_date_from">
+                        </div>
+                        <div class="form-group">
+                            <label for="crep_date_to">إلى تاريخ</label>
+                            <input type="date" id="crep_date_to">
+                        </div>
+                        <button type="button" class="btn-primary" id="btn-generate-cashier-report" style="margin: 0; width: auto; padding: 12px 24px;">
+                            <i class="fas fa-sync-alt"></i> تحديث التقرير
+                        </button>
+                        <button type="button" class="btn-pdf-a4" onclick="printCashierReportA4()" style="margin: 0;">
+                            <i class="fas fa-print"></i> طباعة A4 PDF
+                        </button>
+                    </div>
+                    <div class="cashier-quick-ranges">
+                        <button type="button" class="cashier-quick-btn" onclick="setCashierReportRange('today')">اليوم</button>
+                        <button type="button" class="cashier-quick-btn" onclick="setCashierReportRange('yesterday')">أمس</button>
+                        <button type="button" class="cashier-quick-btn" onclick="setCashierReportRange('week')">آخر 7 أيام</button>
+                        <button type="button" class="cashier-quick-btn" onclick="setCashierReportRange('month')">هذا الشهر</button>
+                    </div>
+                </div>
+
+                <div id="cashier-report-sheet">
+                    <!-- ترويسة التقرير المخصصة لورقة A4 -->
+                    <div class="a4-report-header">
+                        <div class="a4-header-title">
+                            <h3><i class="fas fa-store text-primary no-print"></i> تقرير الترحيل وتقفيل المبيعات — خاص بالكاشير</h3>
+                            <p>يعرض هذا الكشف تفاصيل الترحيلات وتقفيل المبيعات وصرفيات الصندوق المسجلة باسم الكاشير الحالي فقط</p>
+                        </div>
+                        <div class="a4-header-meta">
+                            <div><span>اسم الكاشير:</span> <strong id="crep_cashier_name">---</strong></div>
+                            <div><span>الفترة:</span> <strong id="crep_period_label">---</strong></div>
+                            <div><span>عدد الترحيلات:</span> <strong id="crep_days_count">0</strong></div>
+                            <div><span>تاريخ الطباعة:</span> <strong id="crep_print_time">---</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- الملخص الرئيسي -->
+                    <dl class="crep-main-cards">
+                        <div>
+                            <dt>المبيعات الكلية</dt>
+                            <dd id="crep_total" class="text-primary">0 د.ع</dd>
+                        </div>
+                        <div>
+                            <dt>صرفيات صندوق الكاشير</dt>
+                            <dd id="crep_drawer_exp" class="text-danger">0 د.ع</dd>
+                        </div>
+                        <div>
+                            <dt>صافي نقد الفترة</dt>
+                            <dd id="crep_net_cash">0 د.ع</dd>
+                        </div>
+                        <div class="crep-handover-card">
+                            <dt>النقد المطلوب تسليمه</dt>
+                            <dd id="crep_handover_total">0 د.ع</dd>
+                        </div>
+                    </dl>
+
+                    <!-- تفاصيل المبيعات والاستقطاعات -->
+                    <div class="crep-breakdown-box">
+                        <h3><i class="fas fa-receipt text-primary"></i> تفاصيل المبيعات والاستقطاعات والترحيل</h3>
+                        <dl class="crep-breakdown-grid">
+                            <div><dt>مبيعات توترز</dt><dd id="crep_toters">0 د.ع</dd></div>
+                            <div><dt>مبيعات طلباتي</dt><dd id="crep_talabaty">0 د.ع</dd></div>
+                            <div><dt>مبيعات بلي</dt><dd id="crep_baly">0 د.ع</dd></div>
+                            <div><dt>الدفع الإلكتروني</dt><dd id="crep_epay">0 د.ع</dd></div>
+                            <div><dt>دفع سوبر كي</dt><dd id="crep_superqi">0 د.ع</dd></div>
+                            <div><dt>مرتجعات المبيعات</dt><dd id="crep_returns">0 د.ع</dd></div>
+                            <div><dt>إلغاء أوردر</dt><dd id="crep_canceled">0 د.ع</dd></div>
+                            <div><dt>أجور التوصيل</dt><dd id="crep_delivery">0 د.ع</dd></div>
+                            <div><dt>خصم العروض</dt><dd id="crep_discount">0 د.ع</dd></div>
+                            <div><dt>صرفيات صندوق الكاشير</dt><dd id="crep_drawer_exp_detail">0 د.ع</dd></div>
+                            <div><dt>إجمالي المدور للأيام التالية</dt><dd id="crep_carry_out">0 د.ع</dd></div>
+                            <div><dt>النقد + الإلكتروني + سوبر كي</dt><dd id="crep_cash_epay">0 د.ع</dd></div>
+                        </dl>
+                    </div>
+
+                    <!-- جدول الترحيلات اليومي الخاص بالكاشير -->
+                    <div class="table-container">
+                        <h3><i class="fas fa-calendar-check text-primary"></i> كشف تفاصيل الترحيل وتقفيل المبيعات اليومي</h3>
+                        <div style="overflow-x: auto;">
+                            <table id="crep_day_table">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>المبيعات الكلية</th>
+                                        <th>تطبيقات التوصيل</th>
+                                        <th>إلكتروني / سوبر كي</th>
+                                        <th>مستقطعات أخرى</th>
+                                        <th>صرفيات الصندوق</th>
+                                        <th>صافي نقد اليوم</th>
+                                        <th>الافتتاحي / المدور</th>
+                                        <th>المطلوب تسليمه</th>
+                                        <th class="no-print">طباعة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crep_days_tbody"></tbody>
+                                <tfoot id="crep_days_tfoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- جدول صرفيات صندوق الكاشير -->
+                    <div class="table-container">
+                        <h3><i class="fas fa-money-bill-wave text-danger"></i> تفاصيل صرفيات صندوق الكاشير ضمن الفترة</h3>
+                        <div style="overflow-x: auto;">
+                            <table id="crep_expenses_table">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>التصنيف</th>
+                                        <th>الملاحظة / المستفيد</th>
+                                        <th>المبلغ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crep_expenses_tbody"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" style="text-align: left;">مجموع صرفيات صندوق الكاشير:</td>
+                                        <td id="crep_expenses_tfoot_sum" class="text-danger" style="font-weight: 800;">0 د.ع</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- تذييل التواقيع عند الطباعة بحجم A4 -->
+                    <div class="a4-signatures">
+                        <div>
+                            <strong>توقيع الكاشير</strong>
+                            <div id="crep_sig_cashier" style="font-size: 8.5pt; color: #475569; margin-top: 4px;">---</div>
+                            <div class="a4-sig-line"></div>
+                        </div>
+                        <div>
+                            <strong>توقيع المستلم (الإدارة / المحاسب)</strong>
+                            <div style="font-size: 8.5pt; color: #475569; margin-top: 4px;">تأكيد استلام النقد والترحيل</div>
+                            <div class="a4-sig-line"></div>
+                        </div>
+                        <div>
+                            <strong>ملاحظات / الختم</strong>
+                            <div style="font-size: 8.5pt; color: #475569; margin-top: 4px;">نسخة PDF بحجم A4</div>
+                            <div class="a4-sig-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- ================= التقارير ================= -->
             <section id="reports" class="page">
                 <h2 class="page-title"><i class="fas fa-chart-line text-primary"></i> مركز التقارير والاستعلامات</h2>
@@ -765,11 +1194,12 @@
 <div><dt>مبيعات طلباتي</dt><dd id="rep_sales_talabaty">0 د.ع</dd></div>
 <div><dt>مبيعات بلي</dt><dd id="rep_sales_baly">0 د.ع</dd></div>
 <div><dt>الدفع الإلكتروني</dt><dd id="rep_sales_epay">0 د.ع</dd></div>
+<div><dt>دفع سوبر كي</dt><dd id="rep_sales_superqi">0 د.ع</dd></div>
 <div><dt>مرتجعات المبيعات</dt><dd id="rep_sales_return">0 د.ع</dd></div>
 <div><dt>إلغاء أوردر</dt><dd id="rep_sales_canceled">0 د.ع</dd></div>
 <div><dt>أجور التوصيل</dt><dd id="rep_sales_delivery">0 د.ع</dd></div>
 <div><dt>خصم العروض</dt><dd id="rep_sales_discount">0 د.ع</dd></div>
-<div><dt>إجمالي النقد + الدفع الإلكتروني</dt><dd id="rep_sales_cash_epay">0 د.ع</dd></div></dl>
+<div><dt>إجمالي النقد + الدفع الإلكتروني + سوبر كي</dt><dd id="rep_sales_cash_epay">0 د.ع</dd></div></dl>
                 <div class="table-container">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
                         <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
@@ -894,7 +1324,7 @@
                 </div>
                 <div class="form-group priority-autocomplete-wrapper" id="edit_account_group"><label id="edit_account_label">التصنيف / البيان</label><input type="text" id="edit_account" autocomplete="off"><div id="edit_account_suggestions" class="priority-autocomplete-list no-print"></div></div>
                 <div class="form-group" id="edit_supplier_group"><label id="edit_supplier_label">الملاحظة / المستفيد / المجهز</label><input type="text" id="edit_supplier"></div>
-                <div class="form-group"><label>المبلغ (د.ع)</label><input type="number" id="edit_amount" required min="1" style="font-weight: bold; color: var(--danger);"></div>
+                <div class="form-group"><label>المبلغ (د.ع)</label><input type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" id="edit_amount" required style="font-weight: bold; color: var(--danger); text-align: right;"></div>
                 <div style="display: flex; gap: 10px; margin-top: 20px;">
                     <button type="submit" class="btn-primary" style="flex: 1;"><i class="fas fa-save"></i> حفظ التعديل</button>
                     <button type="button" class="btn-small" style="background: var(--secondary); padding: 12px 20px;" onclick="closeEditModal()">إلغاء</button>
@@ -1159,6 +1589,122 @@
         let selectedEmployeeForStatement = ''; let selectedSupplierForStatement = ''; let currentUser = null;
         
         const formatCurrency = (num) => new Intl.NumberFormat('en-US').format(num) + ' د.ع';
+
+        // ================= التنسيق الآني للأرقام بالفارزة (1,000 / 10,000 / 100,000) =================
+        function normalizeDigits(str) {
+            return String(str ?? '')
+                .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+        }
+
+        function parseAmountValue(val) {
+            if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+            const cleaned = normalizeDigits(val).replace(/,/g, '').trim();
+            if (!cleaned) return 0;
+            const num = parseFloat(cleaned);
+            return Number.isFinite(num) ? num : 0;
+        }
+
+        function formatAmountWithCommas(rawVal, allowEmpty = false) {
+            const normalized = normalizeDigits(rawVal).replace(/,/g, '').trim();
+            if (normalized === '') return allowEmpty ? '' : '0';
+            const digitsOnly = normalized.replace(/[^\d]/g, '');
+            if (digitsOnly === '') return allowEmpty ? '' : '0';
+            const canonical = digitsOnly.replace(/^0+(?=\d)/, '');
+            return canonical.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function setFormattedInputValue(target, numericVal) {
+            const el = typeof target === 'string' ? document.getElementById(target) : target;
+            if (!el) return;
+            const allowEmpty = el.dataset.defaultZero !== '1' && (numericVal === '' || numericVal === null || numericVal === undefined);
+            el.value = formatAmountWithCommas(numericVal, allowEmpty);
+        }
+
+        function attachLiveCommaFormatter(inputEl) {
+            if (!inputEl || inputEl.dataset.commaBound === '1') return;
+            inputEl.dataset.commaBound = '1';
+
+            // تنسيق القيمة الابتدائية إن وجدت
+            if (inputEl.value !== '') {
+                inputEl.value = formatAmountWithCommas(inputEl.value, inputEl.dataset.defaultZero !== '1');
+            }
+
+            // تحديد الصفر تلقائياً عند التركيز لسهولة الكتابة المباشرة
+            inputEl.addEventListener('focus', () => {
+                if (inputEl.value === '0') {
+                    inputEl.select();
+                }
+            });
+
+            // معالجة زر الحذف (Backspace) عندما يكون المؤشر بعد الفارزة مباشرة
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace') {
+                    const start = inputEl.selectionStart;
+                    const end = inputEl.selectionEnd;
+                    if (start === end && start > 1 && inputEl.value[start - 1] === ',') {
+                        e.preventDefault();
+                        const beforeDigit = inputEl.value.slice(0, start - 2);
+                        const afterComma = inputEl.value.slice(start);
+                        const rawCombined = beforeDigit + afterComma;
+                        const digitsBefore = normalizeDigits(beforeDigit).replace(/[^\d]/g, '').length;
+                        const formatted = formatAmountWithCommas(rawCombined, true);
+                        inputEl.value = formatted;
+                        let pos = 0, seen = 0;
+                        while (pos < formatted.length && seen < digitsBefore) {
+                            if (/\d/.test(formatted[pos])) seen++;
+                            pos++;
+                        }
+                        inputEl.setSelectionRange(pos, pos);
+                        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                }
+            });
+
+            // تنسيق آني أثناء الكتابة مع الحفاظ الدقيق على موقع المؤشر
+            inputEl.addEventListener('input', () => {
+                const rawVal = inputEl.value;
+                const selStart = inputEl.selectionStart ?? rawVal.length;
+                const digitsBeforeCursor = normalizeDigits(rawVal.slice(0, selStart)).replace(/[^\d]/g, '').length;
+                const formatted = formatAmountWithCommas(rawVal, true);
+
+                if (inputEl.value !== formatted) {
+                    inputEl.value = formatted;
+                    let newCursorPos = 0;
+                    let digitsSeen = 0;
+                    while (newCursorPos < formatted.length && digitsSeen < digitsBeforeCursor) {
+                        if (/\d/.test(formatted[newCursorPos])) {
+                            digitsSeen++;
+                        }
+                        newCursorPos++;
+                    }
+                    inputEl.setSelectionRange(newCursorPos, newCursorPos);
+                }
+            });
+
+            // إعادة الصفر للحقول الافتراضية عند مغادرة الحقل فارغاً
+            inputEl.addEventListener('blur', () => {
+                if (inputEl.dataset.defaultZero === '1' && inputEl.value.trim() === '') {
+                    inputEl.value = '0';
+                    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+                } else if (inputEl.value.trim() !== '') {
+                    inputEl.value = formatAmountWithCommas(inputEl.value, false);
+                }
+            });
+        }
+
+        document.querySelectorAll('.formatted-amount-input').forEach(attachLiveCommaFormatter);
+
+        // إعادة تهيئة التنسيق بعد تفريغ أي نموذج (form.reset)
+        document.addEventListener('reset', (e) => {
+            const form = e.target;
+            if (!form || !form.querySelectorAll) return;
+            setTimeout(() => {
+                form.querySelectorAll('.formatted-amount-input').forEach(el => {
+                    el.value = formatAmountWithCommas(el.value, el.dataset.defaultZero !== '1');
+                });
+            }, 0);
+        });
         
         const getTodayStr = () => {
             const d = new Date();
@@ -1168,18 +1714,27 @@
 
         const todayStr = getTodayStr();
         document.getElementById('global-date').value = todayStr;
-        ['sales_date', 'exp_date', 'exp_filter_date', 'adv_date', 'emp_date_from', 'emp_date_to', 'pur_date', 'debt_date', 'sup_date_from', 'sup_date_to', 'rep_date_from', 'rep_date_to', 'reset_from_date', 'reset_to_date'].forEach(id => {
+        ['sales_date', 'exp_date', 'exp_filter_date', 'adv_date', 'emp_date_from', 'emp_date_to', 'pur_date', 'debt_date', 'sup_date_from', 'sup_date_to', 'crep_date_from', 'crep_date_to', 'rep_date_from', 'rep_date_to', 'reset_from_date', 'reset_to_date'].forEach(id => {
             const el = document.getElementById(id); if (el) el.value = todayStr;
         });
 
         const isSuperAdmin = () => currentUser && currentUser.username === 'admin';
+        const isAdminOrSuperAdmin = () => Boolean(currentUser && (currentUser.role === 'admin' || isSuperAdmin()));
+        const isOwnedByCurrentCashier = (row) => Boolean(currentUser && row && String(row.cashier_key || '') === String(currentUser.id));
+        const canViewRecord = (row) => isAdminOrSuperAdmin() || isOwnedByCurrentCashier(row);
 
         function applyUserRoleAndShowApp() {
             document.getElementById('local-mode-notice').hidden = isFirebaseConfigured;
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('app-container').style.display = 'flex';
-            document.querySelector('#close_scope option[value="all"]').disabled = currentUser.role !== 'admin';
+            document.querySelector('#close_scope option[value="all"]').disabled = !isAdminOrSuperAdmin();
             document.getElementById('close_scope').value = 'personal';
+            selectedEmployeeForStatement = '';
+            selectedSupplierForStatement = '';
+            const empStmtEl = document.getElementById('emp-statement-container');
+            if (empStmtEl) empStmtEl.style.display = 'none';
+            const supStmtEl = document.getElementById('supplier-statement-container');
+            if (supStmtEl) supStmtEl.style.display = 'none';
             document.getElementById('logged-user-name').textContent = currentUser.username;
             
             if (currentUser.role === 'admin') {
@@ -1231,6 +1786,14 @@
             closeEditModal();
             for (const id of document.querySelectorAll('input[type="date"]')) id.value = getTodayStr();
             document.getElementById('users-tbody').textContent = '';
+            const crepDays = document.getElementById('crep_days_tbody'); if (crepDays) crepDays.textContent = '';
+            const crepDaysFoot = document.getElementById('crep_days_tfoot'); if (crepDaysFoot) crepDaysFoot.textContent = '';
+            const crepExp = document.getElementById('crep_expenses_tbody'); if (crepExp) crepExp.textContent = '';
+            const crepName = document.getElementById('crep_cashier_name'); if (crepName) crepName.textContent = '---';
+            ['recent-expenses-tbody', 'debts-tbody', 'advances-tbody', 'emp-statement-tbody', 'sup-statement-tbody'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = '';
+            });
             loadedClose = null; archiveSignature = '';
             document.querySelectorAll('#close_scope [data-archive]').forEach(el => el.remove());
             localStorage.removeItem('restaurant_user'); currentUser = null;
@@ -1711,12 +2274,13 @@
                 document.querySelectorAll('.nav-links a, .page').forEach(el => el.classList.remove('active'));
                 link.classList.add('active'); document.getElementById(link.getAttribute('data-target')).classList.add('active');
                 if(link.getAttribute('data-target') === 'reports') refreshReports();
+                if(link.getAttribute('data-target') === 'cashier-reports') refreshCashierReport();
             });
         });
 
         let loadedClose = null;
         let archiveSignature = '';
-        const closeFields = ['total','toters','talabaty','baly','epay','returns','canceled','delivery','discount'];
+        const closeFields = ['total','toters','talabaty','baly','epay','superqi','returns','canceled','delivery','discount'];
         function closeField(field) {
             return document.getElementById('sales_' + (field === 'returns' ? 'return' : field));
         }
@@ -1757,8 +2321,8 @@
             const row = archiveRow(document.getElementById('sales_date').value, closeKey());
             if (!row) return;
             loadedClose = row;
-            for (const field of closeFields) closeField(field).value = row[field] ?? (field === 'returns' ? row.return_amount : 0) ?? 0;
-            document.getElementById('carry_out').value = row.carry_out || 0;
+            for (const field of closeFields) setFormattedInputValue(closeField(field), row[field] ?? (field === 'returns' ? row.return_amount : 0) ?? 0);
+            setFormattedInputValue('carry_out', row.carry_out || 0);
             updateDailyUI();
         });
         function adjacentDate(date, offset) {
@@ -1768,7 +2332,7 @@
             return day.toISOString().slice(0, 10);
         }
         function retainedCash(records, key) {
-            if (key) return Number(records.find(row => row.cashier_key === key)?.carry_out || 0);
+            if (key) return Number(records.find(row => String(row.cashier_key || '') === String(key))?.carry_out || 0);
             const global = records.find(row => !row.cashier_key);
             return global ? Number(global.carry_out || 0) : records.reduce((sum, row) => sum + Number(row.carry_out || 0), 0);
         }
@@ -1779,7 +2343,7 @@
         let carryContext = '';
         document.getElementById('carry_out').addEventListener('input', () => updateDailyUI(true));
         function drawerExpense(date, key) {
-            return state.expenses.filter(ex => ex.date === date && ex.source === 'cashier' && (!key || ex.cashier_key === key))
+            return state.expenses.filter(ex => ex.date === date && ex.source === 'cashier' && (!key || String(ex.cashier_key || '') === String(key)))
                 .reduce((sum, ex) => sum + Number(ex.amount), 0);
         }
         document.getElementById('close_scope').addEventListener('change', updateDailyUI);
@@ -1787,11 +2351,11 @@
             const selectedSalesDate = document.getElementById('sales_date').value;
             if (amountsOnly !== true) syncArchive(selectedSalesDate);
             const ownerName = archiveRow(selectedSalesDate, closeKey())?.cashier_name || currentUser.username;
-            const sTotal = parseFloat(document.getElementById('sales_total').value) || 0;
-            const appsTotal = ['sales_toters', 'sales_talabaty', 'sales_baly', 'sales_epay'].reduce((sum, id) => sum + (parseFloat(document.getElementById(id).value) || 0), 0);
+            const sTotal = parseAmountValue(document.getElementById('sales_total').value);
+            const appsTotal = ['sales_toters', 'sales_talabaty', 'sales_baly', 'sales_epay', 'sales_superqi'].reduce((sum, id) => sum + parseAmountValue(document.getElementById(id).value), 0);
             
             // إضافة خصم العروض لقائمة المستقطعات
-            const deductions = ['sales_return', 'sales_canceled', 'sales_delivery', 'sales_discount'].reduce((sum, id) => sum + (parseFloat(document.getElementById(id).value) || 0), 0);
+            const deductions = ['sales_return', 'sales_canceled', 'sales_delivery', 'sales_discount'].reduce((sum, id) => sum + parseAmountValue(document.getElementById(id).value), 0);
             
             const selectedDayCashierExp = drawerExpense(selectedSalesDate, closeKey());
             document.getElementById('close_hint').textContent = closeKey() ?
@@ -1803,32 +2367,40 @@
             const carryInput = document.getElementById('carry_out');
             if (context !== carryContext) {
                 carryContext = context;
-                carryInput.value = retainedCash(state.salesRecords.filter(row => row.date === selectedSalesDate), key);
+                setFormattedInputValue(carryInput, retainedCash(state.salesRecords.filter(row => row.date === selectedSalesDate), key));
             }
             const calculatedNetCash = sTotal - appsTotal - deductions - selectedDayCashierExp;
             const opening = openingCash(selectedSalesDate, key);
             document.getElementById('save_close_label').textContent = key ? 'حفظ تقفيل ' + ownerName : 'حفظ التقفيل الكلي لليوم';
             const available = Math.max(0, opening + calculatedNetCash);
-            const amount = Number(carryInput.value);
-            const errorText = !Number.isSafeInteger(amount) || amount < 0 || carryInput.validity.badInput
+            const rawCarry = normalizeDigits(carryInput.value).replace(/,/g, '').trim();
+            const amount = rawCarry === '' ? 0 : Number(rawCarry);
+            const errorText = !Number.isSafeInteger(amount) || amount < 0
                 ? 'أدخل مبلغًا صحيحًا بالدينار.' : amount > available ? 'المتاح للتدوير ' + formatCurrency(available) : '';
             carryInput.setCustomValidity(errorText);
             carryInput.setAttribute('aria-invalid', String(Boolean(errorText)));
             document.getElementById('carry_error').textContent = errorText;
             document.getElementById('opening_float').textContent = formatCurrency(opening);
-            document.getElementById('handover_cash').textContent = formatCurrency(opening + calculatedNetCash - Number(carryInput.value));
+            document.getElementById('handover_cash').textContent = formatCurrency(opening + calculatedNetCash - amount);
             document.getElementById('cashier_deductions_today').textContent = formatCurrency(selectedDayCashierExp);
             document.getElementById('expected_cash_result').textContent = formatCurrency(calculatedNetCash);
             if (amountsOnly === true) return;
             const dashboardDate = document.getElementById('global-date').value;
-            const closings = state.salesRecords.filter(row => row.date === dashboardDate);
-            const wholeDay = closings.find(row => !row.cashier_key);
+            const adminView = isAdminOrSuperAdmin();
+            const myKey = currentUser ? String(currentUser.id) : '';
+            const closings = state.salesRecords.filter(row =>
+                row.date === dashboardDate && (adminView || String(row.cashier_key || '') === myKey)
+            );
+            const wholeDay = adminView ? closings.find(row => !row.cashier_key) : null;
             const counted = wholeDay ? [wholeDay] : closings;
             const sum = field => counted.reduce((value, row) => value + Number(row[field] ?? (field === 'returns' ? row.return_amount : 0) ?? 0), 0);
             const savedTotal = sum('total');
             const apps = sum('toters') + sum('talabaty') + sum('baly');
-            const net = savedTotal - apps - sum('epay') - sum('returns') - sum('canceled') - sum('delivery') - sum('discount') - drawerExpense(dashboardDate, '');
-            const spent = state.expenses.filter(row => row.date === dashboardDate).reduce((value, row) => value + Number(row.amount), 0);
+            const dashDrawerExp = drawerExpense(dashboardDate, adminView ? '' : myKey);
+            const net = savedTotal - apps - sum('epay') - sum('superqi') - sum('returns') - sum('canceled') - sum('delivery') - sum('discount') - dashDrawerExp;
+            const spent = state.expenses
+                .filter(row => row.date === dashboardDate && canViewRecord(row))
+                .reduce((value, row) => value + Number(row.amount), 0);
             document.getElementById('dash-total-sales').textContent = formatCurrency(savedTotal);
             document.getElementById('dash-expected-cash').textContent = formatCurrency(net);
             document.getElementById('dash-expenses').textContent = formatCurrency(spent);
@@ -1846,11 +2418,23 @@
             const filterDate = document.getElementById('exp_filter_date').value; const filterSource = document.getElementById('exp_filter_source').value;
             const tbody = document.getElementById('recent-expenses-tbody'); const totalEl = document.getElementById('recent-expenses-total');
             tbody.innerHTML = ''; let filteredSum = 0;
-            const filteredExp = state.expenses.filter(ex => (filterDate === '' || ex.date === filterDate) && (filterSource === 'all' || ex.source === filterSource));
+            const filteredExp = state.expenses.filter(ex =>
+                canViewRecord(ex) &&
+                (filterDate === '' || ex.date === filterDate) &&
+                (filterSource === 'all' || ex.source === filterSource)
+            );
+            if (filteredExp.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--secondary); padding: 18px;">لا توجد صرفيات مطابقة.</td></tr>';
+                totalEl.textContent = formatCurrency(0);
+                return;
+            }
             filteredExp.reverse().forEach(ex => {
                 filteredSum += Number(ex.amount);
-                tbody.innerHTML += `<tr><td>${ex.account}</td><td>${ex.supplier}</td><td class="text-danger font-bold">${formatCurrency(ex.amount)}</td>
-                    <td><span style="background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">${ex.source === 'cashier' ? 'الكاشير' : 'الإدارة'}</span></td>
+                const ownerBadge = (isAdminOrSuperAdmin() && ex.cashier_name)
+                    ? `<div style="font-size: 0.75rem; color: var(--secondary); margin-top: 3px;">بواسطة: ${escapeHtmlStr(ex.cashier_name)}</div>`
+                    : '';
+                tbody.innerHTML += `<tr><td>${escapeHtmlStr(ex.account)}</td><td>${escapeHtmlStr(ex.supplier)}</td><td class="text-danger font-bold">${formatCurrency(ex.amount)}</td>
+                    <td><span style="background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">${ex.source === 'cashier' ? 'الكاشير' : 'الإدارة'}</span>${ownerBadge}</td>
                     <td class="no-print">
                         ${expenseActions(ex.id)}
                     </td></tr>`;
@@ -1861,28 +2445,69 @@
         document.getElementById('exp_filter_date').addEventListener('change', renderRecentExpenses);
         document.getElementById('exp_filter_source').addEventListener('change', renderRecentExpenses);
 
+        function getVisibleDebtsMap() {
+            if (isAdminOrSuperAdmin()) return state.debts;
+            const map = {};
+            state.purchasesHistory.filter(isOwnedByCurrentCashier).forEach(p => {
+                if (p.supplier) map[p.supplier] = (map[p.supplier] || 0) + Number(p.amount || 0);
+            });
+            state.expenses
+                .filter(ex => isOwnedByCurrentCashier(ex) && ex.account === 'تسديد ديون')
+                .forEach(ex => {
+                    const supName = String(ex.supplier || '').replace('تسديد للمجهز: ', '');
+                    if (supName) map[supName] = (map[supName] || 0) - Number(ex.amount || 0);
+                });
+            return map;
+        }
+
+        function getVisibleEmployeesMap() {
+            if (isAdminOrSuperAdmin()) return state.employees;
+            const map = {};
+            state.expenses
+                .filter(ex => isOwnedByCurrentCashier(ex) && ex.account === 'سحب من الراتب')
+                .forEach(ex => {
+                    if (ex.supplier) map[ex.supplier] = (map[ex.supplier] || 0) + Number(ex.amount || 0);
+                });
+            return map;
+        }
+
         function renderDebtsAndEmployees() {
+            const visibleDebts = getVisibleDebtsMap();
+            const visibleEmployees = getVisibleEmployeesMap();
+
             const debtsTbody = document.getElementById('debts-tbody'); const debtSupplierSelect = document.getElementById('debt_supplier');
             const suppliersDatalist = document.getElementById('suppliers-list');
             debtsTbody.innerHTML = ''; debtSupplierSelect.innerHTML = '<option disabled selected>اختر المجهز...</option>'; suppliersDatalist.innerHTML = '';
 
-            for (let sup in state.debts) {
-                suppliersDatalist.innerHTML += `<option value="${sup}">`;
-                debtsTbody.innerHTML += `<tr><td><button class="btn-link btn-view-sup-statement" data-sup="${sup}"><i class="fas fa-user-tag"></i> ${sup}</button></td>
-                    <td class="${state.debts[sup] > 0 ? 'text-danger' : 'text-success'} font-bold">${formatCurrency(state.debts[sup])}</td></tr>`;
-                if (state.debts[sup] > 0) debtSupplierSelect.innerHTML += `<option value="${sup}">${sup} (${formatCurrency(state.debts[sup])})</option>`;
+            const supNames = Object.keys(visibleDebts);
+            if (supNames.length === 0) {
+                debtsTbody.innerHTML = '<tr><td colspan="2" style="text-align: center; color: var(--secondary); padding: 16px;">لا توجد حركات مجهزين مسجلة باسمك.</td></tr>';
+            } else {
+                for (let sup of supNames) {
+                    const safeSup = escapeHtmlStr(sup);
+                    suppliersDatalist.innerHTML += `<option value="${safeSup}">`;
+                    debtsTbody.innerHTML += `<tr><td><button class="btn-link btn-view-sup-statement" data-sup="${safeSup}"><i class="fas fa-user-tag"></i> ${safeSup}</button></td>
+                        <td class="${visibleDebts[sup] > 0 ? 'text-danger' : 'text-success'} font-bold">${formatCurrency(visibleDebts[sup])}</td></tr>`;
+                    if (visibleDebts[sup] > 0) debtSupplierSelect.innerHTML += `<option value="${safeSup}">${safeSup} (${formatCurrency(visibleDebts[sup])})</option>`;
+                }
             }
-            document.querySelectorAll('.btn-view-sup-statement').forEach(btn => btn.addEventListener('click', (e) => { selectedSupplierForStatement = e.target.getAttribute('data-sup'); openSupplierStatement(selectedSupplierForStatement); }));
+            document.querySelectorAll('.btn-view-sup-statement').forEach(btn => btn.addEventListener('click', (e) => { selectedSupplierForStatement = e.currentTarget.getAttribute('data-sup'); openSupplierStatement(selectedSupplierForStatement); }));
 
             const advTbody = document.getElementById('advances-tbody'); const empList = document.getElementById('employees-list');
             advTbody.innerHTML = ''; empList.innerHTML = '';
-            for (let emp in state.employees) {
-                empList.innerHTML += `<option value="${emp}">`;
-                if (state.employees[emp] > 0) {
-                    advTbody.innerHTML += `<tr><td><button class="btn-link btn-view-emp-statement" data-emp="${emp}"><i class="fas fa-user-circle"></i> ${emp}</button></td>
-                        <td class="text-danger font-bold">${formatCurrency(state.employees[emp])}</td>
-                        <td class="no-print">${isSuperAdmin() ? `<button class="btn-small btn-success btn-zero-emp" data-emp="${emp}"><i class="fas fa-check-double"></i> تصفير</button>` : ''}</td></tr>`;
+            let empRowsCount = 0;
+            for (let emp in visibleEmployees) {
+                const safeEmp = escapeHtmlStr(emp);
+                empList.innerHTML += `<option value="${safeEmp}">`;
+                if (visibleEmployees[emp] > 0) {
+                    empRowsCount++;
+                    advTbody.innerHTML += `<tr><td><button class="btn-link btn-view-emp-statement" data-emp="${safeEmp}"><i class="fas fa-user-circle"></i> ${safeEmp}</button></td>
+                        <td class="text-danger font-bold">${formatCurrency(visibleEmployees[emp])}</td>
+                        <td class="no-print">${isSuperAdmin() ? `<button class="btn-small btn-success btn-zero-emp" data-emp="${safeEmp}"><i class="fas fa-check-double"></i> تصفير</button>` : ''}</td></tr>`;
                 }
+            }
+            if (empRowsCount === 0) {
+                advTbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--secondary); padding: 16px;">لا توجد سلف مسجلة باسمك.</td></tr>';
             }
             document.querySelectorAll('.btn-zero-emp').forEach(btn => btn.addEventListener('click', async (e) => {
                 if (!isSuperAdmin()) return;
@@ -1895,7 +2520,7 @@
                     if (selectedEmployeeForStatement === empName) generateEmployeeStatement();
                 } catch (error) { alert('تعذر تصفير السلفة: ' + error.message); }
             }));
-            document.querySelectorAll('.btn-view-emp-statement').forEach(btn => btn.addEventListener('click', (e) => { selectedEmployeeForStatement = e.target.getAttribute('data-emp'); openEmployeeStatement(selectedEmployeeForStatement); }));
+            document.querySelectorAll('.btn-view-emp-statement').forEach(btn => btn.addEventListener('click', (e) => { selectedEmployeeForStatement = e.currentTarget.getAttribute('data-emp'); openEmployeeStatement(selectedEmployeeForStatement); }));
         }
 
         function openEmployeeStatement(empName) { document.getElementById('statement-emp-name').textContent = empName; document.getElementById('emp-statement-container').style.display = 'block'; document.getElementById('emp-statement-container').scrollIntoView({ behavior: 'smooth' }); generateEmployeeStatement(); }
@@ -1904,9 +2529,12 @@
             const dateFrom = document.getElementById('emp_date_from').value; const dateTo = document.getElementById('emp_date_to').value;
             const tbody = document.getElementById('emp-statement-tbody'); const totalEl = document.getElementById('emp-statement-total');
             tbody.innerHTML = ''; let totalAmount = 0;
-            state.expenses.filter(ex => ex.supplier === selectedEmployeeForStatement && ex.date >= dateFrom && ex.date <= dateTo).sort((a,b) => a.date.localeCompare(b.date)).forEach(ex => {
+            state.expenses.filter(ex => canViewRecord(ex) && ex.supplier === selectedEmployeeForStatement && ex.date >= dateFrom && ex.date <= dateTo).sort((a,b) => a.date.localeCompare(b.date)).forEach(ex => {
                 totalAmount += Number(ex.amount);
-                tbody.innerHTML += `<tr><td>${ex.date}</td><td>${ex.account}</td><td>${ex.source === 'cashier' ? 'الكاشير' : 'الإدارة'}</td><td class="text-danger">${formatCurrency(ex.amount)}</td>
+                const ownerBadge = (isAdminOrSuperAdmin() && ex.cashier_name)
+                    ? ` <small style="color: var(--secondary);">(${escapeHtmlStr(ex.cashier_name)})</small>`
+                    : '';
+                tbody.innerHTML += `<tr><td>${escapeHtmlStr(ex.date)}</td><td>${escapeHtmlStr(ex.account)}</td><td>${ex.source === 'cashier' ? 'الكاشير' : 'الإدارة'}${ownerBadge}</td><td class="text-danger">${formatCurrency(ex.amount)}</td>
                 <td class="no-print">
                     ${expenseActions(ex.id)}
                 </td></tr>`;
@@ -1922,15 +2550,23 @@
             const dateFrom = document.getElementById('sup_date_from').value; const dateTo = document.getElementById('sup_date_to').value;
             const tbody = document.getElementById('sup-statement-tbody'); const totalEl = document.getElementById('sup-statement-total');
             tbody.innerHTML = ''; let netBalance = 0; let moves = [];
-            state.purchasesHistory.filter(p => p.supplier === selectedSupplierForStatement && p.date >= dateFrom && p.date <= dateTo).forEach(p => moves.push({ id: p.id, moveType: 'purchase', date: p.date, type: 'فاتورة شراء بالآجل', details: 'إضافة دين', amount: p.amount, isIncrease: true }));
-            state.expenses.filter(ex => ex.account === 'تسديد ديون' && ex.supplier === `تسديد للمجهز: ${selectedSupplierForStatement}` && ex.date >= dateFrom && ex.date <= dateTo).forEach(ex => moves.push({ id: ex.id, moveType: 'expense', date: ex.date, type: 'دفعة تسديد', details: ex.source === 'cashier' ? 'صندوق الكاشير' : 'الإدارة', amount: ex.amount, isIncrease: false }));
+            state.purchasesHistory.filter(p => canViewRecord(p) && p.supplier === selectedSupplierForStatement && p.date >= dateFrom && p.date <= dateTo).forEach(p => {
+                const ownerInfo = (isAdminOrSuperAdmin() && p.cashier_name) ? ` — بواسطة: ${escapeHtmlStr(p.cashier_name)}` : '';
+                moves.push({ id: p.id, moveType: 'purchase', date: p.date, type: 'فاتورة شراء بالآجل', details: 'إضافة دين' + ownerInfo, amount: p.amount, isIncrease: true });
+            });
+            state.expenses.filter(ex => canViewRecord(ex) && ex.account === 'تسديد ديون' && ex.supplier === `تسديد للمجهز: ${selectedSupplierForStatement}` && ex.date >= dateFrom && ex.date <= dateTo).forEach(ex => {
+                const ownerInfo = (isAdminOrSuperAdmin() && ex.cashier_name) ? ` — بواسطة: ${escapeHtmlStr(ex.cashier_name)}` : '';
+                moves.push({ id: ex.id, moveType: 'expense', date: ex.date, type: 'دفعة تسديد', details: (ex.source === 'cashier' ? 'صندوق الكاشير' : 'الإدارة') + ownerInfo, amount: ex.amount, isIncrease: false });
+            });
             moves.sort((a,b) => a.date.localeCompare(b.date)).forEach(m => {
                 m.amount = Number(m.amount); if(m.isIncrease) netBalance += m.amount; else netBalance -= m.amount;
-                const actionBtn = m.moveType === 'purchase' ? 
-                    `<button class="btn-small" style="background: var(--warning); color: #000; margin-left: 4px;" onclick="openEditPurchaseModal(${m.id})"><i class="fas fa-edit"></i></button><button class="btn-small btn-danger-outline" onclick="deletePurchase(${m.id})"><i class="fas fa-trash"></i></button>` :
-                    expenseActions(m.id);
+                const actionBtn = m.moveType === 'purchase'
+                    ? (isAdminOrSuperAdmin()
+                        ? `<button class="btn-small" style="background: var(--warning); color: #000; margin-left: 4px;" onclick="openEditPurchaseModal(${m.id})"><i class="fas fa-edit"></i></button><button class="btn-small btn-danger-outline" onclick="deletePurchase(${m.id})"><i class="fas fa-trash"></i></button>`
+                        : '')
+                    : expenseActions(m.id);
 
-                tbody.innerHTML += `<tr><td>${m.date}</td><td><span class="${m.isIncrease ? 'badge-minus' : 'badge-plus'}">${m.type}</span></td><td>${m.details}</td><td class="${m.isIncrease ? 'text-danger' : 'text-success'}">${m.isIncrease ? '+' : '-'}${formatCurrency(m.amount)}</td><td class="no-print">${actionBtn}</td></tr>`;
+                tbody.innerHTML += `<tr><td>${escapeHtmlStr(m.date)}</td><td><span class="${m.isIncrease ? 'badge-minus' : 'badge-plus'}">${m.type}</span></td><td>${m.details}</td><td class="${m.isIncrease ? 'text-danger' : 'text-success'}">${m.isIncrease ? '+' : '-'}${formatCurrency(m.amount)}</td><td class="no-print">${actionBtn}</td></tr>`;
             });
             totalEl.textContent = formatCurrency(netBalance); totalEl.className = netBalance > 0 ? 'text-danger' : 'text-success';
         }
@@ -1938,7 +2574,7 @@
         document.getElementById('btn-close-supplier-statement').addEventListener('click', () => document.getElementById('supplier-statement-container').style.display = 'none');
 
         // إضافة حقل الخصم لقائمة الأحداث
-        ['global-date', 'sales_date', 'sales_total', 'sales_toters', 'sales_talabaty', 'sales_baly', 'sales_epay', 'sales_return', 'sales_canceled', 'sales_delivery', 'sales_discount'].forEach(id => {
+        ['global-date', 'sales_date', 'sales_total', 'sales_toters', 'sales_talabaty', 'sales_baly', 'sales_epay', 'sales_superqi', 'sales_return', 'sales_canceled', 'sales_delivery', 'sales_discount'].forEach(id => {
             document.getElementById(id).addEventListener('input', (e) => {
                 if(id === 'global-date') ['sales_date', 'exp_date', 'exp_filter_date', 'adv_date', 'pur_date', 'debt_date'].forEach(d => document.getElementById(d).value = e.target.value);
                 if(id === 'sales_date') document.getElementById('exp_filter_date').value = e.target.value;
@@ -1950,18 +2586,19 @@
         onFormSubmit('sales-form', async (e) => {
             e.preventDefault();
             const date = document.getElementById('sales_date').value;
-            const total = parseFloat(document.getElementById('sales_total').value)||0;
-            const toters = parseFloat(document.getElementById('sales_toters').value)||0;
-            const talabaty = parseFloat(document.getElementById('sales_talabaty').value)||0;
-            const baly = parseFloat(document.getElementById('sales_baly').value)||0;
-            const epay = parseFloat(document.getElementById('sales_epay').value)||0;
-            const returns = parseFloat(document.getElementById('sales_return').value)||0;
-            const canceled = parseFloat(document.getElementById('sales_canceled').value)||0;
-            const delivery = parseFloat(document.getElementById('sales_delivery').value)||0;
-            const discount = parseFloat(document.getElementById('sales_discount').value)||0; // حقل الخصم
+            const total = parseAmountValue(document.getElementById('sales_total').value);
+            const toters = parseAmountValue(document.getElementById('sales_toters').value);
+            const talabaty = parseAmountValue(document.getElementById('sales_talabaty').value);
+            const baly = parseAmountValue(document.getElementById('sales_baly').value);
+            const epay = parseAmountValue(document.getElementById('sales_epay').value);
+            const superqi = parseAmountValue(document.getElementById('sales_superqi').value);
+            const returns = parseAmountValue(document.getElementById('sales_return').value);
+            const canceled = parseAmountValue(document.getElementById('sales_canceled').value);
+            const delivery = parseAmountValue(document.getElementById('sales_delivery').value);
+            const discount = parseAmountValue(document.getElementById('sales_discount').value); // حقل الخصم
 
             const key = closeKey();
-            const carry_out = Number(document.getElementById('carry_out').value);
+            const carry_out = parseAmountValue(document.getElementById('carry_out').value);
             if (!Number.isSafeInteger(carry_out) || carry_out < 0) return alert('أدخل مبلغاً مدوراً صحيحاً بالدينار.');
             try {
                 if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
@@ -1982,14 +2619,14 @@
             } catch (error) { return alert('تعذر التحقق من رصيد الصندوق: ' + error.message); }
             if (date !== document.getElementById('sales_date').value || key !== closeKey()) return;
             const cashierExp = drawerExpense(date, key);
-            const net_cash = total - (toters + talabaty + baly + epay + returns + canceled + delivery + discount + cashierExp); // تضمين الخصم
+            const net_cash = total - (toters + talabaty + baly + epay + superqi + returns + canceled + delivery + discount + cashierExp); // تضمين سوبر كي والخصم
 
             if (carry_out > Math.max(0, openingCash(date, key) + net_cash)) {
                 updateDailyUI();
                 document.getElementById('carry_out').focus();
                 return;
             }
-            const record = { carry_out, cashier_key: key, cashier_name: closeKey() ? currentUser.username : null, date, total, toters, talabaty, baly, epay, returns, canceled, delivery, discount, net_cash };
+            const record = { carry_out, cashier_key: key, cashier_name: closeKey() ? currentUser.username : null, date, total, toters, talabaty, baly, epay, superqi, returns, canceled, delivery, discount, net_cash };
             
             try {
                 const existing = archiveRow(date, key);
@@ -2042,7 +2679,9 @@
                 if (error) throw error;
                 state.categories.push(accountName); updateCategoriesList();
             }
-            const record = { date: document.getElementById('exp_date').value, source: document.getElementById('exp_source').value, account: accountName, amount: parseFloat(document.getElementById('exp_amount').value), supplier: document.getElementById('exp_supplier').value || '---' };
+            const expAmount = parseAmountValue(document.getElementById('exp_amount').value);
+            if (!expAmount || expAmount <= 0) return alert('يرجى إدخال مبلغ صرفية صحيح أكبر من صفر.');
+            const record = { date: document.getElementById('exp_date').value, source: document.getElementById('exp_source').value, account: accountName, amount: expAmount, supplier: document.getElementById('exp_supplier').value || '---' };
             record.cashier_key = String(currentUser.id);
             record.cashier_name = currentUser.username;
             const { data, error } = await supabaseClient.from('expenses').insert(record).select();
@@ -2098,8 +2737,8 @@
         }
 
         onFormSubmit('advance-form', async (e) => {
-            e.preventDefault(); const empName = document.getElementById('adv_employee').value.trim(); const amt = parseFloat(document.getElementById('adv_amount').value);
-            if(!empName || amt <= 0) return;
+            e.preventDefault(); const empName = document.getElementById('adv_employee').value.trim(); const amt = parseAmountValue(document.getElementById('adv_amount').value);
+            if(!empName || !amt || amt <= 0) return alert('يرجى إدخال اسم الموظف ومبلغ صحيح أكبر من صفر.');
             const record = { date: document.getElementById('adv_date').value, source: document.getElementById('adv_source').value, account: 'سحب من الراتب', amount: amt, supplier: empName };
             record.cashier_key = String(currentUser.id);
             record.cashier_name = currentUser.username;
@@ -2108,14 +2747,23 @@
         });
 
         onFormSubmit('purchase-form', async (e) => {
-            e.preventDefault(); const sup = document.getElementById('pur_supplier').value.trim(); const amt = parseFloat(document.getElementById('pur_total').value); const date = document.getElementById('pur_date').value;
-            await postBalanceEntry('purchases', {date, supplier:sup, amount:amt}, 'debts', sup, amt);
+            e.preventDefault(); const sup = document.getElementById('pur_supplier').value.trim(); const amt = parseAmountValue(document.getElementById('pur_total').value); const date = document.getElementById('pur_date').value;
+            if (!sup || !amt || amt <= 0) return alert('يرجى إدخال اسم المجهز وقيمة فاتورة صحيحة أكبر من صفر.');
+            const purchaseRecord = {
+                date,
+                supplier: sup,
+                amount: amt,
+                cashier_key: String(currentUser.id),
+                cashier_name: currentUser.username
+            };
+            await postBalanceEntry('purchases', purchaseRecord, 'debts', sup, amt);
             e.target.reset(); document.getElementById('pur_date').value = document.getElementById('global-date').value; updateDailyUI(); if(selectedSupplierForStatement === sup) generateSupplierStatement();
         });
 
         onFormSubmit('debt-form', async (e) => {
-            e.preventDefault(); const sup = document.getElementById('debt_supplier').value; const amt = parseFloat(document.getElementById('debt_amount').value);
-            if (!sup || amt > state.debts[sup]) return alert('خطأ في المجهز أو المبلغ أكبر من الدين!');
+            e.preventDefault(); const sup = document.getElementById('debt_supplier').value; const amt = parseAmountValue(document.getElementById('debt_amount').value);
+            const allowedDebt = isAdminOrSuperAdmin() ? Number(state.debts[sup] || 0) : Math.min(Number(state.debts[sup] || 0), Number(getVisibleDebtsMap()[sup] || 0));
+            if (!sup || amt <= 0 || amt > allowedDebt) return alert('خطأ في المجهز أو المبلغ أكبر من الدين!');
             const record = { date: document.getElementById('debt_date').value, source: document.getElementById('debt_source').value, account: 'تسديد ديون', amount: amt, supplier: `تسديد للمجهز: ${sup}` };
             record.cashier_key = String(currentUser.id);
             record.cashier_name = currentUser.username;
@@ -2132,12 +2780,289 @@
             const button = event.target.closest('.day-toggle');
             if (button) button.setAttribute('aria-expanded', String(button.closest('tr').classList.toggle('expanded')));
         });
+        // ================= تقارير الكاشير الخاصة (تفاصيل الترحيل وتقفيل المبيعات + طباعة A4 PDF) =================
+        function formatPrintTimestamp() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        }
+
+        function generateCashierReport(overrideRange = null) {
+            if (!currentUser) return;
+            const myKey = String(currentUser.id);
+            const myName = currentUser.username || myKey;
+
+            const fromEl = document.getElementById('crep_date_from');
+            const toEl = document.getElementById('crep_date_to');
+            const dateFrom = overrideRange ? overrideRange.from : (fromEl.value || getTodayStr());
+            const dateTo = overrideRange ? overrideRange.to : (toEl.value || getTodayStr());
+
+            if (dateFrom > dateTo) {
+                alert('تاريخ البداية يجب أن يكون قبل أو يساوي تاريخ النهاية.');
+                return;
+            }
+
+            // تصفية صارمة لبيانات الكاشير الحالي فقط (لا تظهر ترحيلات الكاشيرين الآخرين ولا التقفيل الكلي)
+            const myAllSales = state.salesRecords.filter(row => String(row.cashier_key || '') === myKey);
+            const myRangeSales = myAllSales.filter(row => row.date >= dateFrom && row.date <= dateTo);
+            const myRangeDrawerExpenses = state.expenses.filter(ex =>
+                String(ex.cashier_key || '') === myKey &&
+                ex.source === 'cashier' &&
+                ex.date >= dateFrom &&
+                ex.date <= dateTo
+            );
+
+            // تجميع الأيام التي تحتوي على ترحيل أو صرفيات صندوق أو رصيد افتتاحي لهذا الكاشير
+            const daysMap = new Map();
+            function ensureDay(d) {
+                if (!daysMap.has(d)) daysMap.set(d, { close: null, drawer: 0, opening: 0 });
+                return daysMap.get(d);
+            }
+
+            for (const row of myRangeSales) {
+                ensureDay(row.date).close = row;
+            }
+            for (const ex of myRangeDrawerExpenses) {
+                ensureDay(ex.date).drawer += Number(ex.amount) || 0;
+            }
+            for (const row of myAllSales) {
+                const nextDay = adjacentDate(row.date, 1);
+                const carryVal = Number(row.carry_out || 0);
+                if (carryVal > 0 && nextDay >= dateFrom && nextDay <= dateTo) {
+                    ensureDay(nextDay).opening = carryVal;
+                }
+            }
+
+            const totals = {
+                total: 0, toters: 0, talabaty: 0, baly: 0, epay: 0, superqi: 0,
+                returns: 0, canceled: 0, delivery: 0, discount: 0,
+                drawer: 0, netCash: 0, carryOut: 0, handover: 0, closedDays: 0
+            };
+
+            const tbody = document.getElementById('crep_days_tbody');
+            const tfoot = document.getElementById('crep_days_tfoot');
+            tbody.innerHTML = '';
+            tfoot.innerHTML = '';
+
+            const sortedDates = [...daysMap.keys()].sort();
+            for (const date of sortedDates) {
+                const entry = daysMap.get(date);
+                const row = entry.close;
+                const drawer = entry.drawer;
+                const opening = entry.opening || openingCash(date, myKey);
+
+                let total = 0, toters = 0, talabaty = 0, baly = 0, epay = 0, superqi = 0;
+                let returns = 0, canceled = 0, delivery = 0, discount = 0, carry = 0;
+
+                if (row) {
+                    totals.closedDays += 1;
+                    total = Number(row.total) || 0;
+                    toters = Number(row.toters) || 0;
+                    talabaty = Number(row.talabaty) || 0;
+                    baly = Number(row.baly) || 0;
+                    epay = Number(row.epay) || 0;
+                    superqi = Number(row.superqi) || 0;
+                    returns = Number(row.returns ?? row.return_amount ?? 0) || 0;
+                    canceled = Number(row.canceled) || 0;
+                    delivery = Number(row.delivery) || 0;
+                    discount = Number(row.discount) || 0;
+                    carry = Number(row.carry_out) || 0;
+                }
+
+                const appsSum = toters + talabaty + baly;
+                const epaySum = epay + superqi;
+                const otherDedSum = returns + canceled + delivery + discount;
+                const netDay = row ? (total - appsSum - epaySum - otherDedSum - drawer) : -drawer;
+                const handoverDay = row ? (opening + netDay - carry) : 0;
+
+                totals.total += total;
+                totals.toters += toters;
+                totals.talabaty += talabaty;
+                totals.baly += baly;
+                totals.epay += epay;
+                totals.superqi += superqi;
+                totals.returns += returns;
+                totals.canceled += canceled;
+                totals.delivery += delivery;
+                totals.discount += discount;
+                totals.drawer += drawer;
+                totals.netCash += netDay;
+                totals.carryOut += carry;
+                if (row) totals.handover += handoverDay;
+
+                const appsParts = [];
+                if (toters) appsParts.push('توترز: ' + new Intl.NumberFormat('en-US').format(toters));
+                if (talabaty) appsParts.push('طلباتي: ' + new Intl.NumberFormat('en-US').format(talabaty));
+                if (baly) appsParts.push('بلي: ' + new Intl.NumberFormat('en-US').format(baly));
+
+                const epayParts = [];
+                if (epay) epayParts.push('إلكتروني: ' + new Intl.NumberFormat('en-US').format(epay));
+                if (superqi) epayParts.push('سوبر كي: ' + new Intl.NumberFormat('en-US').format(superqi));
+
+                const dedParts = [];
+                if (returns) dedParts.push('مرتجع: ' + new Intl.NumberFormat('en-US').format(returns));
+                if (canceled) dedParts.push('إلغاء: ' + new Intl.NumberFormat('en-US').format(canceled));
+                if (delivery) dedParts.push('توصيل: ' + new Intl.NumberFormat('en-US').format(delivery));
+                if (discount) dedParts.push('خصم: ' + new Intl.NumberFormat('en-US').format(discount));
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 700; white-space: nowrap;">${escapeHtmlStr(date)}${row ? '' : '<span class="crep-cell-sub" style="color: var(--warning);">بدون تقفيل</span>'}</td>
+                    <td style="font-weight: 700;">${formatCurrency(total)}</td>
+                    <td>${formatCurrency(appsSum)}${appsParts.length ? `<span class="crep-cell-sub">${appsParts.join(' · ')}</span>` : ''}</td>
+                    <td>${formatCurrency(epaySum)}${epayParts.length ? `<span class="crep-cell-sub">${epayParts.join(' · ')}</span>` : ''}</td>
+                    <td>${formatCurrency(otherDedSum)}${dedParts.length ? `<span class="crep-cell-sub">${dedParts.join(' · ')}</span>` : ''}</td>
+                    <td class="text-danger">${formatCurrency(drawer)}</td>
+                    <td style="font-weight: 700;">${formatCurrency(netDay)}</td>
+                    <td>
+                        <span class="crep-cell-sub" style="margin-top:0; color: var(--dark);">افتتاحي: ${formatCurrency(opening)}</span>
+                        <span class="crep-cell-sub" style="color: var(--primary);">مدور: ${row ? formatCurrency(carry) : '—'}</span>
+                    </td>
+                    <td class="${row ? 'text-success' : ''}" style="font-weight: 800;">${row ? formatCurrency(handoverDay) : 'بانتظار التقفيل'}</td>
+                    <td class="no-print">
+                        <button type="button" class="btn-small" style="background: #dc2626;" onclick="printCashierReportA4('${escapeHtmlStr(date)}')" title="طباعة ترحيل هذا اليوم فقط بصيغة PDF بحجم A4">
+                            <i class="fas fa-file-pdf"></i> A4
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            if (sortedDates.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; color: var(--secondary); padding: 25px;">لا توجد ترحيلات أو تقفيلات مسجلة باسمك ضمن الفترة المحددة</td></tr>';
+            } else {
+                tfoot.innerHTML = `
+                    <tr>
+                        <td>الإجمالي</td>
+                        <td class="text-primary">${formatCurrency(totals.total)}</td>
+                        <td>${formatCurrency(totals.toters + totals.talabaty + totals.baly)}</td>
+                        <td>${formatCurrency(totals.epay + totals.superqi)}</td>
+                        <td>${formatCurrency(totals.returns + totals.canceled + totals.delivery + totals.discount)}</td>
+                        <td class="text-danger">${formatCurrency(totals.drawer)}</td>
+                        <td>${formatCurrency(totals.netCash)}</td>
+                        <td>مدور: ${formatCurrency(totals.carryOut)}</td>
+                        <td class="text-success">${formatCurrency(totals.handover)}</td>
+                        <td class="no-print"></td>
+                    </tr>
+                `;
+            }
+
+            // تعبئة جدول صرفيات صندوق الكاشير
+            const expTbody = document.getElementById('crep_expenses_tbody');
+            expTbody.innerHTML = '';
+            const sortedExp = [...myRangeDrawerExpenses].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+            if (sortedExp.length === 0) {
+                expTbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--secondary); padding: 18px;">لا توجد صرفيات من صندوق الكاشير ضمن الفترة المحددة</td></tr>';
+            } else {
+                for (const ex of sortedExp) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="white-space: nowrap;">${escapeHtmlStr(ex.date)}</td>
+                        <td style="font-weight: 700;">${escapeHtmlStr(ex.account)}</td>
+                        <td>${escapeHtmlStr(ex.supplier || '---')}</td>
+                        <td class="text-danger" style="font-weight: 700;">${formatCurrency(Number(ex.amount) || 0)}</td>
+                    `;
+                    expTbody.appendChild(tr);
+                }
+            }
+            document.getElementById('crep_expenses_tfoot_sum').textContent = formatCurrency(totals.drawer);
+
+            // تعبئة الترويسة والملخصات
+            document.getElementById('crep_cashier_name').textContent = myName;
+            document.getElementById('crep_sig_cashier').textContent = myName;
+            document.getElementById('crep_period_label').textContent = dateFrom === dateTo ? dateFrom : `${dateFrom} إلى ${dateTo}`;
+            document.getElementById('crep_days_count').textContent = `${totals.closedDays} ${totals.closedDays === 1 ? 'ترحيل' : 'ترحيلات'}`;
+            document.getElementById('crep_print_time').textContent = formatPrintTimestamp();
+
+            document.getElementById('crep_total').textContent = formatCurrency(totals.total);
+            document.getElementById('crep_drawer_exp').textContent = formatCurrency(totals.drawer);
+            document.getElementById('crep_net_cash').textContent = formatCurrency(totals.netCash);
+            document.getElementById('crep_handover_total').textContent = formatCurrency(totals.handover);
+
+            document.getElementById('crep_toters').textContent = formatCurrency(totals.toters);
+            document.getElementById('crep_talabaty').textContent = formatCurrency(totals.talabaty);
+            document.getElementById('crep_baly').textContent = formatCurrency(totals.baly);
+            document.getElementById('crep_epay').textContent = formatCurrency(totals.epay);
+            document.getElementById('crep_superqi').textContent = formatCurrency(totals.superqi);
+            document.getElementById('crep_returns').textContent = formatCurrency(totals.returns);
+            document.getElementById('crep_canceled').textContent = formatCurrency(totals.canceled);
+            document.getElementById('crep_delivery').textContent = formatCurrency(totals.delivery);
+            document.getElementById('crep_discount').textContent = formatCurrency(totals.discount);
+            document.getElementById('crep_drawer_exp_detail').textContent = formatCurrency(totals.drawer);
+            document.getElementById('crep_carry_out').textContent = formatCurrency(totals.carryOut);
+            document.getElementById('crep_cash_epay').textContent = formatCurrency(totals.netCash + totals.epay + totals.superqi);
+        }
+
+        async function refreshCashierReport() {
+            const viewer = currentUser;
+            if (!viewer) return;
+            try {
+                const [sales, expenses] = await Promise.all([
+                    fbFetchTable('sales'), fbFetchTable('expenses')
+                ]);
+                if (currentUser !== viewer) return;
+                state.salesRecords = sales;
+                state.expenses = expenses;
+                generateCashierReport();
+            } catch (error) {
+                alert('تعذر تحديث تقرير الكاشير: ' + error.message);
+            }
+        }
+
+        window.setCashierReportRange = function(preset) {
+            const today = getTodayStr();
+            let from = today;
+            let to = today;
+            if (preset === 'yesterday') {
+                from = to = adjacentDate(today, -1);
+            } else if (preset === 'week') {
+                from = adjacentDate(today, -6);
+            } else if (preset === 'month') {
+                from = today.slice(0, 8) + '01';
+            }
+            document.getElementById('crep_date_from').value = from;
+            document.getElementById('crep_date_to').value = to;
+            generateCashierReport();
+        };
+
+        window.printCashierReportA4 = function(singleDate = null) {
+            if (!currentUser) return;
+            const prevTitle = document.title;
+            const dateFrom = singleDate || document.getElementById('crep_date_from').value || getTodayStr();
+            const dateTo = singleDate || document.getElementById('crep_date_to').value || getTodayStr();
+
+            if (singleDate) {
+                generateCashierReport({ from: singleDate, to: singleDate });
+            } else {
+                generateCashierReport();
+            }
+            document.getElementById('crep_print_time').textContent = formatPrintTimestamp();
+
+            const safeUser = String(currentUser.username || 'cashier').replace(/\s+/g, '_');
+            const rangePart = dateFrom === dateTo ? dateFrom : `${dateFrom}_${dateTo}`;
+            document.title = `تقرير_تقفيل_الكاشير_${safeUser}_${rangePart}_A4`;
+
+            const restore = () => {
+                document.title = prevTitle;
+                if (singleDate) generateCashierReport();
+            };
+            window.addEventListener('afterprint', restore, { once: true });
+            window.print();
+            setTimeout(() => {
+                if (document.title !== prevTitle) restore();
+            }, 1000);
+        };
+
+        document.getElementById('btn-generate-cashier-report').addEventListener('click', refreshCashierReport);
+        document.getElementById('crep_date_from').addEventListener('change', () => generateCashierReport());
+        document.getElementById('crep_date_to').addEventListener('change', () => generateCashierReport());
+
         let reportCashiers = new Map();
         function generateReports() {
             const dateFrom = document.getElementById('rep_date_from').value; const dateTo = document.getElementById('rep_date_to').value;
             const accFilter = document.getElementById('rep_filter_account').value; const srcFilter = document.getElementById('rep_filter_source').value;
             // إضافة الخصم إلى متغيرات التقرير
-            let rData = { total:0, toters:0, talabaty:0, baly:0, epay:0, returns:0, canceled:0, delivery:0, discount:0, netCash:0 };
+            let rData = { total:0, toters:0, talabaty:0, baly:0, epay:0, superqi:0, returns:0, canceled:0, delivery:0, discount:0, netCash:0 };
 
             const selector = document.getElementById('rep_cashier');
             const previous = selector.value;
@@ -2187,7 +3112,7 @@
                 const rows = globalClose ? [globalClose] : entry.sales;
                 let total = 0, net = -entry.drawer;
                 for (const row of rows) {
-                    for (const field of ['total','toters','talabaty','baly','epay','returns','canceled','delivery','discount']) {
+                    for (const field of ['total','toters','talabaty','baly','epay','superqi','returns','canceled','delivery','discount']) {
                         const value = Number(row[field] ?? (field === 'returns' ? row.return_amount : 0)) || 0;
                         rData[field] += value;
                         if (field === 'total') { total += value; net += value; }
@@ -2229,13 +3154,14 @@
             document.getElementById('rep_sales_talabaty').textContent = formatCurrency(rData.talabaty); 
             document.getElementById('rep_sales_baly').textContent = formatCurrency(rData.baly); 
             document.getElementById('rep_sales_epay').textContent = formatCurrency(rData.epay); 
+            document.getElementById('rep_sales_superqi').textContent = formatCurrency(rData.superqi); 
             document.getElementById('rep_sales_return').textContent = formatCurrency(rData.returns); 
             document.getElementById('rep_sales_canceled').textContent = formatCurrency(rData.canceled); 
             document.getElementById('rep_sales_delivery').textContent = formatCurrency(rData.delivery);
             document.getElementById('rep_sales_discount').textContent = formatCurrency(rData.discount); // عرض إجمالي الخصم
             
             document.getElementById('rep_sales_net_cash').textContent = formatCurrency(rData.netCash); 
-            document.getElementById('rep_sales_cash_epay').textContent = formatCurrency(rData.netCash + rData.epay);
+            document.getElementById('rep_sales_cash_epay').textContent = formatCurrency(rData.netCash + rData.epay + rData.superqi);
 
             const reportTypeEl = document.getElementById('rep_report_type');
             const reportMode = reportTypeEl ? reportTypeEl.value : 'detailed';
@@ -2619,7 +3545,7 @@
             document.getElementById('edit_source').value = ex.source;
             document.getElementById('edit_account').value = ex.account;
             document.getElementById('edit_supplier').value = ex.supplier;
-            document.getElementById('edit_amount').value = ex.amount;
+            setFormattedInputValue('edit_amount', ex.amount);
             
             document.getElementById('edit_source_group').style.display = 'block';
             document.getElementById('edit_account_group').style.display = 'block';
@@ -2637,7 +3563,7 @@
             document.getElementById('edit_id').value = id;
             document.getElementById('edit_date').value = p.date;
             document.getElementById('edit_supplier').value = p.supplier;
-            document.getElementById('edit_amount').value = p.amount;
+            setFormattedInputValue('edit_amount', p.amount);
 
             document.getElementById('edit_source_group').style.display = 'none';
             document.getElementById('edit_account_group').style.display = 'none';
@@ -2656,7 +3582,8 @@
             if (type === 'expense' ? !isSuperAdmin() : currentUser?.role !== 'admin') return alert('صلاحية التعديل غير متاحة لهذا الحساب.');
             const id = parseInt(document.getElementById('edit_id').value);
             const newDate = document.getElementById('edit_date').value;
-            const newAmount = parseFloat(document.getElementById('edit_amount').value);
+            const newAmount = parseAmountValue(document.getElementById('edit_amount').value);
+            if (!newAmount || newAmount <= 0) return alert('يرجى إدخال مبلغ صحيح أكبر من صفر.');
 
             if (type === 'expense') {
                 const newSource = document.getElementById('edit_source').value;
@@ -2722,7 +3649,7 @@
                         state.debts[oldP.supplier] -= Number(oldP.amount);
                     }
 
-                    state.purchasesHistory[purIndex] = { id, date: newDate, supplier: newSupplier, amount: newAmount };
+                    state.purchasesHistory[purIndex] = { ...oldP, id, date: newDate, supplier: newSupplier, amount: newAmount };
                     state.debts[newSupplier] = (state.debts[newSupplier] || 0) + newAmount;
 
                     await supabaseClient.from('debts').upsert([{ supplier_name: oldP.supplier, amount: state.debts[oldP.supplier] }]);
