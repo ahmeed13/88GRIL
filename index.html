@@ -340,6 +340,10 @@
         .handover strong {font-size:clamp(1.5rem,4vw,2.3rem);}
         #carry_error {color:#9f2525;}
         #carry_out[aria-invalid="true"] {border-color:#ae3333;}
+        .period-prompt,
+        #reports.period-pending > .period-prompt ~ *,
+        #cashier-reports.period-pending #cashier-report-sheet {display:none !important;}
+        .period-pending > .period-prompt {display:block !important;}
         .report-filters {grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;}
         .report-filters .btn-primary,.report-filters .form-group {margin:0;}
         #scope_caption {color:#475569;margin:4px 0 16px;}
@@ -815,12 +819,13 @@
                         <div class="close-settlement">
                         <section class="cash-review" aria-labelledby="cash_review_title">
                             <h3 id="cash_review_title">ملخص الصندوق</h3>
+                            <button type="button" class="detail-toggle" id="refresh_drawer">تحديث رصيد الصندوق</button>
+                            <dl class="cash-lines"><div><dt>رصيد افتتاح الصندوق</dt><dd id="opening_float">0 د.ع</dd></div></dl>
                             <details id="cash_details" open><summary>تفاصيل احتساب النقد</summary><dl class="cash-lines">
                                 <div><dt>صرفيات صندوق الكاشير</dt><dd id="cashier_deductions_today">0 د.ع</dd></div>
                                 <div><dt>صافي نقد اليوم بعد الاستقطاعات</dt><dd id="expected_cash_result">0 د.ع</dd></div>
-                                <div><dt>رصيد الافتتاح من اليوم السابق</dt><dd id="opening_float">0 د.ع</dd></div>
                             </dl></details>
-                            <div class="form-group"><label for="carry_out">المبلغ المدور لليوم التالي (د.ع)</label><input id="carry_out" type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" value="0" aria-describedby="carry_error" style="text-align: right;"><small id="carry_error" role="status"></small></div>
+                            <div class="form-group"><label for="carry_out">المبلغ المدور للوردية التالية (د.ع)</label><input id="carry_out" type="text" inputmode="numeric" dir="ltr" class="formatted-amount-input" data-default-zero="1" value="0" aria-describedby="carry_error" style="text-align: right;"><small id="carry_error" role="status"></small></div>
                             <div class="handover"><span>النقد المطلوب تسليمه</span><strong id="handover_cash">0 د.ع</strong></div>
                         </section>
                         <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span id="save_close_label">حفظ التقفيل</span></button>
@@ -1078,6 +1083,7 @@
                     </div>
                 </div>
 
+                <p class="period-prompt" role="status">اضغط «تحديث التقرير» لعرض الفترة المختارة.</p>
                 <div id="cashier-report-sheet">
                     <!-- ترويسة التقرير المخصصة لورقة A4 -->
                     <div class="a4-report-header">
@@ -1127,7 +1133,7 @@
                             <div><dt>أجور التوصيل</dt><dd id="crep_delivery">0 د.ع</dd></div>
                             <div><dt>خصم العروض</dt><dd id="crep_discount">0 د.ع</dd></div>
                             <div><dt>صرفيات صندوق الكاشير</dt><dd id="crep_drawer_exp_detail">0 د.ع</dd></div>
-                            <div><dt>إجمالي المدور للأيام التالية</dt><dd id="crep_carry_out">0 د.ع</dd></div>
+                            <div><dt>إجمالي المدور من الورديات</dt><dd id="crep_carry_out">0 د.ع</dd></div>
                             <div><dt>النقد + الإلكتروني + سوبر كي</dt><dd id="crep_cash_epay">0 د.ع</dd></div>
                         </dl>
                     </div>
@@ -1212,11 +1218,12 @@
                         <div class="form-group"><label for="rep_cashier">الكاشير</label><select id="rep_cashier"><option value="">جميع الكاشيرين</option></select></div>
                         <button class="btn-primary" id="btn-generate-reports">تحديث التقرير</button>
                 </div>
+                <p class="period-prompt" role="status">اضغط «تحديث التقرير» لعرض الفترة المختارة.</p>
                 <h3 class="report-heading">ملخص المبيعات والصرفيات</h3><p id="scope_caption"></p>
                 <dl class="report-main"><div><dt>المبيعات الكلية</dt><dd id="rep_sales_total">0 د.ع</dd></div>
 <div><dt>إجمالي الصرفيات</dt><dd id="scope_expenses">0 د.ع</dd></div>
 <div><dt>صافي نقد الفترة</dt><dd id="rep_sales_net_cash">0 د.ع</dd></div></dl>
-                <div class="table-container daily-report"><h3>كشف المبيعات والصرفيات اليومي</h3><div style="overflow-x:auto"><table id="day_table"><thead><tr><th>التاريخ</th><th>التقفيل المعتمد</th><th>المبيعات</th><th>الصرفيات الكلية</th><th>من صندوق الكاشير</th><th>صافي نقد اليوم</th><th>رصيد الافتتاح</th><th>المدور لليوم التالي</th><th>النقد المطلوب تسليمه</th></tr></thead><tbody id="scope_days"></tbody></table></div></div>
+                <div class="table-container daily-report"><h3>كشف المبيعات والصرفيات اليومي</h3><div style="overflow-x:auto"><table id="day_table"><thead><tr><th>التاريخ</th><th>التقفيل المعتمد</th><th>المبيعات</th><th>الصرفيات الكلية</th><th>من صندوق الكاشير</th><th>صافي نقد اليوم</th><th>رصيد الافتتاح</th><th>الرصيد المدور</th><th>النقد المطلوب تسليمه</th></tr></thead><tbody id="scope_days"></tbody></table></div></div>
                 <button type="button" class="detail-toggle no-print" id="show_breakdown" aria-expanded="false" aria-controls="report_breakdown">عرض تفاصيل المبيعات والاستقطاعات</button>
                 <dl class="report-detail" id="report_breakdown"><div><dt>مبيعات توترز</dt><dd id="rep_sales_toters">0 د.ع</dd></div>
 <div><dt>مبيعات طلباتي</dt><dd id="rep_sales_talabaty">0 د.ع</dd></div>
@@ -1448,6 +1455,89 @@
             }
         }
 
+        async function readRows(table, filters) {
+            if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
+                let query = firebaseDb.collection(table);
+                for (const [field, op, value] of filters) query = query.where(field, op, value);
+                const snap = await query.get({source:'server'});
+                return snap.docs.map(doc => ({...doc.data(), _docId:doc.id}));
+            }
+            const rows = await fbFetchTable(table);
+            return rows.filter(row => matchesFilters(row, filters));
+        }
+
+        function matchesFilters(row, filters) {
+            return filters.every(([field, op, value]) => {
+                if (op === 'in') return value.includes(row[field]);
+                if (op === '>=') return row[field] >= value;
+                if (op === '<=') return row[field] <= value;
+                return row[field] === value;
+            });
+        }
+
+        function cashierFilter(viewer) {
+            const key = String(viewer.id);
+            const ids = String(Number(key)) === key ? [key, Number(key)] : [key];
+            return [['cashier_key', 'in', ids]];
+        }
+
+        async function scopedRows(table, base, extra, fallback = base, stats = null) {
+            if (!extra.length) return readRows(table, base);
+            try {
+                return await readRows(table, [...base, ...extra]);
+            } catch (err) {
+                if (err.code !== 'failed-precondition' || !/index/i.test(err.message)) throw err;
+                const rows = await readRows(table, fallback);
+                if (stats) stats.fallbackRows = rows.length;
+                return rows.filter(row => matchesFilters(row, base) && matchesFilters(row, extra));
+            }
+        }
+
+        function replaceMatching(rows, incoming, matches) {
+            const ids = new Set(incoming.map(row => String(row._docId ?? row.id)));
+            return rows.filter(row => !matches(row) && !ids.has(String(row._docId ?? row.id))).concat(incoming);
+        }
+
+        function dateFilters(from, to) {
+            return from === to ? [['date', '==', from]] : [['date', '>=', from], ['date', '<=', to]];
+        }
+
+        function replaceRange(rows, incoming, from, to) {
+            return replaceMatching(rows, incoming, row => row.date >= from && row.date <= to);
+        }
+
+        let openingRowsCache = null;
+        async function readOpeningRows(date, fresh) {
+            const viewer = currentUser;
+            const cached = openingRowsCache;
+            if (!fresh && cached?.viewer === viewer && cached.date === date && Date.now() - cached.time < 30000) {
+                return cached.rows;
+            }
+            const rows = await readRows('sales', dateFilters(date, date));
+            if (viewer === currentUser) openingRowsCache = {viewer, date, rows, time:Date.now()};
+            return rows;
+        }
+
+        async function readPeriod(from, to, fresh = false, ownExpenses = !isAdminOrSuperAdmin(), closingKey = null, stats = null) {
+            const previous = adjacentDate(from, -1);
+            const owner = closingKey === null
+                ? (ownExpenses ? cashierFilter(currentUser) : [])
+                : [['source', '==', 'cashier'], ...(closingKey ? cashierFilter({id:closingKey}) : [])];
+            const [sales, expenses, openingRows] = await Promise.all([
+                readRows('sales', dateFilters(from, to)),
+                scopedRows('expenses', dateFilters(from, to), owner, dateFilters(from, to), stats),
+                readOpeningRows(previous, fresh)
+            ]);
+            if (stats) Object.assign(stats, {sales:sales.length, opening:openingRows.length, expenses:stats.fallbackRows ?? expenses.length});
+            return {previous, from, to, owner, sales: openingRows.concat(sales), expenses};
+        }
+
+        function applyPeriod(period) {
+            state.salesRecords = replaceRange(state.salesRecords, period.sales, period.previous, period.to);
+            state.expenses = replaceMatching(state.expenses, period.expenses, row =>
+                row.date >= period.from && row.date <= period.to && matchesFilters(row, period.owner));
+        }
+
         async function fbWriteRow(table, docId, rowData) {
             const cleanData = { ...rowData };
             delete cleanData._docId;
@@ -1474,6 +1564,7 @@
                 this.op = 'select';
                 this.payload = null;
                 this.filters = [];
+                this.remoteFilters = [];
             }
             select() {
                 if (this.op === 'select') this.op = 'select';
@@ -1499,14 +1590,22 @@
                 return this;
             }
             eq(field, value) {
+                if (field === 'id') {
+                    const text = String(value);
+                    const variants = String(Number(text)) === text && Number.isSafeInteger(Number(text)) ? [text, Number(text)] : [text];
+                    this.remoteFilters.push([field, 'in', variants]);
+                }
+                if (field === 'username') this.remoteFilters.push([field, '==', value]);
                 this.filters.push(row => String(row[field]) === String(value));
                 return this;
             }
             gte(field, value) {
+                this.remoteFilters.push([field, '>=', value]);
                 this.filters.push(row => row[field] >= value);
                 return this;
             }
             lte(field, value) {
+                this.remoteFilters.push([field, '<=', value]);
                 this.filters.push(row => row[field] <= value);
                 return this;
             }
@@ -1516,7 +1615,24 @@
             async execute() {
                 try {
                     const pk = PRIMARY_KEYS[this.table] || 'id';
-                    let rows = await fbFetchTable(this.table);
+                    let rows;
+                    if (this.op === 'insert' && isFirebaseConfigured) {
+                        rows = [];
+                    } else if (this.op === 'upsert' && PRIMARY_KEYS[this.table] && isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
+                        const keys = [...new Set(this.payload.map(row => row[pk]))];
+                        rows = (await Promise.all(keys.map(key => readRows(this.table, [[pk, '==', key]])))).flat();
+                    } else if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore' && this.remoteFilters.length) {
+                        rows = await readRows(this.table, this.remoteFilters);
+                        if (this.table === 'users' && this.op === 'select' && !rows.length &&
+                            this.remoteFilters.some(([field, op, value]) => field === 'username' && value === 'admin')) {
+                            const users = firebaseDb.collection('users');
+                            if ((await users.limit(1).get({source:'server'})).empty) {
+                                rows = await fbFetchTable('users');
+                            }
+                        }
+                    } else {
+                        rows = await fbFetchTable(this.table);
+                    }
 
                     if (this.op === 'select') {
                         const result = rows.filter(r => this.matches(r)).map(r => {
@@ -1780,7 +1896,6 @@
 
             if (isSuperAdmin()) {
                 document.getElementById('settings-link').style.display = 'block';
-                loadUsers();
             } else {
                 document.getElementById('settings-link').style.display = 'none';
                 if (document.getElementById('settings').classList.contains('active')) {
@@ -1931,7 +2046,7 @@
             const password = document.getElementById('new_password').value;
             const role = document.getElementById('new_role').value;
             if (!username || !password.trim()) return alert('أدخل اسم المستخدم وكلمة المرور.');
-            if ((await fbFetchTable('users')).some(user => user.username === username)) return alert('اسم المستخدم مسجل مسبقاً.');
+            if ((await readRows('users', [['username', '==', username]])).length) return alert('اسم المستخدم مسجل مسبقاً.');
             const { error } = await supabaseClient.from('users').insert([{ username, password: password.trim(), role }]);
             if (error) throw error;
             e.target.reset(); loadUsers(); alert('تمت الإضافة بنجاح');
@@ -1983,18 +2098,22 @@
 
         async function fetchInitialData() {
             try {
-                const [salesRes, expRes, purRes, debtRes, empRes, catRes] = await Promise.all([
-                    fbFetchTable('sales'), fbFetchTable('expenses'),
-                    supabaseClient.from('purchases').select('*'), supabaseClient.from('debts').select('*'),
-                    supabaseClient.from('employees').select('*'), supabaseClient.from('categories').select('*')
-                ]);
-                for (const result of [purRes, debtRes, empRes, catRes]) if (result.error) throw result.error;
+                const viewer = currentUser;
+                const date = document.getElementById('global-date').value || getTodayStr();
+                const period = await readPeriod(date, date, true);
+                if (viewer !== currentUser) return;
+                referenceLoads.clear();
+                balanceHistory.clear();
                 state.debts = {};
                 state.employees = {};
-                state.salesRecords = salesRes; state.expenses = expRes; state.purchasesHistory = purRes.data || [];
-                (debtRes.data || []).forEach(d => state.debts[d.supplier_name] = d.amount);
-                (empRes.data || []).forEach(e => state.employees[e.employee_name] = e.amount);
-                state.categories = (catRes.data || []).map(c => c.name);
+                state.categories = [];
+                state.salesRecords = period.sales;
+                state.expenses = period.expenses;
+                state.purchasesHistory = [];
+                accountListOwner = null;
+                delete reportLoaded.crep;
+                delete reportLoaded.rep;
+                drawerStamp = {viewer, date, time:Date.now()};
                 updateCategoriesList(); updateDailyUI(); document.getElementById('loader').style.display = 'none';
             } catch (error) {
                 document.getElementById('loader').style.display = 'none'; alert("خطأ جلب البيانات");
@@ -2303,13 +2422,31 @@
             });
         }
 
+        let navigationRequest = 0;
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
+            link.addEventListener('click', async event => {
+                event.preventDefault();
+                const request = ++navigationRequest;
+                const target = link.dataset.target;
+                const viewer = currentUser;
+                try {
+                    if (target === 'employees' || target === 'purchases') await loadBalances(target);
+                    if (target === 'expenses' || target === 'reports') await loadReference('categories');
+                } catch (error) {
+                    if (viewer === currentUser) alert('تعذر تحميل البيانات: ' + error.message);
+                    return;
+                }
+                if (viewer !== currentUser) return;
+                if (request !== navigationRequest) return;
                 document.querySelectorAll('.nav-links a, .page').forEach(el => el.classList.remove('active'));
-                link.classList.add('active'); document.getElementById(link.getAttribute('data-target')).classList.add('active');
-                if(link.getAttribute('data-target') === 'reports') refreshReports();
-                if(link.getAttribute('data-target') === 'cashier-reports') refreshCashierReport();
+                link.classList.add('active');
+                document.getElementById(target).classList.add('active');
+                if (target === 'expenses') renderRecentExpenses();
+                if (target === 'employees' || target === 'purchases') renderDebtsAndEmployees();
+                if (target === 'settings') loadUsers();
+                if (target === 'daily-sales') refreshDrawer();
+                if (target === 'reports') refreshReports();
+                if (target === 'cashier-reports') refreshCashierReport();
             });
         });
 
@@ -2367,14 +2504,99 @@
             return day.toISOString().slice(0, 10);
         }
         function retainedCash(records, key) {
-            if (key) return Number(records.find(row => String(row.cashier_key || '') === String(key))?.carry_out || 0);
+            if (key) return Number(records.find(row => String(row.cashier_key) === String(key))?.carry_out || 0);
             const global = records.find(row => !row.cashier_key);
-            return global ? Number(global.carry_out || 0) : records.reduce((sum, row) => sum + Number(row.carry_out || 0), 0);
+            if (global) return Number(global.carry_out || 0);
+            const last = records.reduce((latest, row) => Number(row.shift_sequence || 0) > Number(latest?.shift_sequence || 0) ? row : latest, null);
+            if (last) return Number(last.carry_out || 0);
+            // Older closings used independent cashier drawers and have no shift order.
+            return records.reduce((sum, row) => sum + Number(row.carry_out || 0), 0);
         }
         function openingCash(date, key) {
-            const previous = adjacentDate(date, -1);
-            return retainedCash(state.salesRecords.filter(row => row.date === previous), key);
+            const previous = state.salesRecords.filter(row => row.date === adjacentDate(date, -1));
+            const start = retainedCash(previous, '');
+            if (!key) return start;
+            const shifts = state.salesRecords.filter(row => row.date === date && row.cashier_key);
+            const own = shifts.find(row => String(row.cashier_key) === String(key));
+            if (own && !own.shift_sequence) return retainedCash(previous, key);
+            const earlier = shifts.filter(row => !own || Number(row.shift_sequence || 0) < own.shift_sequence);
+            if (!earlier.length) return start;
+            const carry = retainedCash(earlier, '');
+            if (earlier.some(row => row.shift_sequence)) return carry;
+            const usedOpening = earlier.reduce((sum, row) => sum + retainedCash(previous, row.cashier_key), 0);
+            return carry + Math.max(0, start - usedOpening);
         }
+        const referenceLoads = new Map();
+        const balanceHistory = new Map();
+
+        function oncePerSession(cache, key, load) {
+            const viewer = currentUser;
+            const saved = cache.get(key);
+            if (saved?.viewer === viewer) return saved.promise;
+            const promise = load(viewer).catch(error => {
+                if (cache.get(key)?.promise === promise) cache.delete(key);
+                throw error;
+            });
+            cache.set(key, {viewer, promise});
+            return promise;
+        }
+
+        function loadReference(table) {
+            return oncePerSession(referenceLoads, table, async viewer => {
+                const rows = await fbFetchTable(table);
+                if (currentUser !== viewer) throw new Error('تغيّر حساب المستخدم.');
+                if (table === 'categories') {
+                    state.categories = rows.map(row => row.name);
+                    updateCategoriesList();
+                } else {
+                    state[table] = Object.fromEntries(rows.map(row => [row[PRIMARY_KEYS[table]], row.amount]));
+                }
+            });
+        }
+
+        function loadBalances(target) {
+            const employees = target === 'employees';
+            if (isAdminOrSuperAdmin()) return loadReference(employees ? 'employees' : 'debts');
+            return oncePerSession(balanceHistory, target, async viewer => {
+                const owner = cashierFilter(viewer);
+                const account = [['account', '==', employees ? 'سحب من الراتب' : 'تسديد ديون']];
+                const [expenses, purchases] = await Promise.all([
+                    scopedRows('expenses', owner, account),
+                    employees ? null : readRows('purchases', owner)
+                ]);
+                if (currentUser !== viewer) throw new Error('تغيّر حساب المستخدم.');
+                state.expenses = replaceMatching(state.expenses, expenses,
+                    row => matchesFilters(row, owner) && matchesFilters(row, account));
+                if (purchases) state.purchasesHistory = replaceMatching(state.purchasesHistory, purchases,
+                    row => matchesFilters(row, owner));
+            });
+        }
+
+        let drawerStamp = {};
+        let closingRefresh = 0;
+        async function refreshDrawer(force = false) {
+            const viewer = currentUser;
+            const date = document.getElementById('sales_date').value;
+            if (!viewer || !date) return;
+            if (force !== true && drawerStamp.viewer === viewer && drawerStamp.date === date && Date.now() - drawerStamp.time < 30000) return;
+            const request = ++closingRefresh;
+            const draftCarry = document.getElementById('carry_out').value;
+            const savedCarry = retainedCash(state.salesRecords.filter(row => row.date === date), closeKey());
+            try {
+                const period = await readPeriod(date, date, force === true);
+                if (request !== closingRefresh || viewer !== currentUser || date !== document.getElementById('sales_date').value) return;
+                applyPeriod(period);
+                drawerStamp = {viewer, date, time:Date.now()};
+                if (!loadedClose && document.getElementById('carry_out').value === draftCarry && parseAmountValue(draftCarry) === savedCarry) carryContext = '';
+                updateDailyUI();
+            } catch (error) {
+                if (request === closingRefresh && viewer === currentUser) alert('تعذر تحديث رصيد افتتاح الصندوق.');
+            }
+        }
+        document.getElementById('refresh_drawer').addEventListener('click', () => refreshDrawer(true));
+        window.addEventListener('storage', event => {
+            if (event.key === 'fb_cache_sales' && document.getElementById('daily-sales').classList.contains('active')) refreshDrawer(true);
+        });
         let carryContext = '';
         document.getElementById('carry_out').addEventListener('input', () => updateDailyUI(true));
         function drawerExpense(date, key) {
@@ -2441,7 +2663,8 @@
             document.getElementById('dash-expenses').textContent = formatCurrency(spent);
             document.getElementById('dash-apps').textContent = formatCurrency(apps);
 
-            renderRecentExpenses(); renderDebtsAndEmployees();
+            if (document.getElementById('expenses').classList.contains('active')) renderRecentExpenses();
+            if (document.getElementById('employees').classList.contains('active') || document.getElementById('purchases').classList.contains('active')) renderDebtsAndEmployees();
         }
 
         function expenseActions(id) {
@@ -2450,12 +2673,12 @@
                     <button type="button" class="btn-small btn-danger-outline" onclick="deleteExpense(${Number(id)})">حذف</button>`;
         }
         function renderRecentExpenses() {
-            const filterDate = document.getElementById('exp_filter_date').value; const filterSource = document.getElementById('exp_filter_source').value;
+            const filterDate = document.getElementById('exp_filter_date').value || getTodayStr(); const filterSource = document.getElementById('exp_filter_source').value;
             const tbody = document.getElementById('recent-expenses-tbody'); const totalEl = document.getElementById('recent-expenses-total');
             tbody.innerHTML = ''; let filteredSum = 0;
             const filteredExp = state.expenses.filter(ex =>
                 canViewRecord(ex) &&
-                (filterDate === '' || ex.date === filterDate) &&
+                ex.date === filterDate &&
                 (filterSource === 'all' || ex.source === filterSource)
             );
             if (filteredExp.length === 0) {
@@ -2477,7 +2700,18 @@
             totalEl.textContent = formatCurrency(filteredSum);
         }
 
-        document.getElementById('exp_filter_date').addEventListener('change', renderRecentExpenses);
+        document.getElementById('exp_filter_date').addEventListener('change', async event => {
+            const viewer = currentUser;
+            const date = event.target.value || getTodayStr();
+            event.target.value = date;
+            try {
+                const owner = isAdminOrSuperAdmin() ? [] : cashierFilter(viewer);
+                const rows = await scopedRows('expenses', dateFilters(date, date), owner);
+                if (viewer !== currentUser || date !== event.target.value) return;
+                state.expenses = replaceRange(state.expenses, rows, date, date);
+                renderRecentExpenses();
+            } catch (error) { alert('تعذر تحميل الصرفيات: ' + error.message); }
+        });
         document.getElementById('exp_filter_source').addEventListener('change', renderRecentExpenses);
 
         function getVisibleDebtsMap() {
@@ -2558,7 +2792,40 @@
             document.querySelectorAll('.btn-view-emp-statement').forEach(btn => btn.addEventListener('click', (e) => { selectedEmployeeForStatement = e.currentTarget.getAttribute('data-emp'); openEmployeeStatement(selectedEmployeeForStatement); }));
         }
 
-        function openEmployeeStatement(empName) { document.getElementById('statement-emp-name').textContent = empName; document.getElementById('emp-statement-container').style.display = 'block'; document.getElementById('emp-statement-container').scrollIntoView({ behavior: 'smooth' }); generateEmployeeStatement(); }
+        async function refreshStatement(prefix) {
+            const viewer = currentUser;
+            const from = document.getElementById(prefix + '_date_from').value;
+            const to = document.getElementById(prefix + '_date_to').value;
+            if (!from || !to || from > to) return alert('تحقق من فترة الكشف.');
+            const supplier = prefix === 'sup';
+            const panel = document.getElementById(supplier ? 'supplier-statement-container' : 'emp-statement-container');
+            const token = String(Number(panel.dataset.request || 0) + 1);
+            panel.dataset.request = token;
+            panel.querySelector('tbody').textContent = '';
+            document.getElementById(prefix + '-statement-total').textContent = 'جارٍ التحميل…';
+            try {
+                const filters = dateFilters(from, to);
+                const name = supplier ? selectedSupplierForStatement : selectedEmployeeForStatement;
+                const owner = isAdminOrSuperAdmin() ? [] : cashierFilter(viewer);
+                const expenseScope = [['supplier', '==', supplier ? 'تسديد للمجهز: ' + name : name], ...owner];
+                if (supplier) expenseScope.push(['account', '==', 'تسديد ديون']);
+                const purchaseScope = [['supplier', '==', name], ...owner];
+                const [expenses, purchases] = await Promise.all([
+                    scopedRows('expenses', filters, expenseScope, from === to ? filters : [expenseScope[0]]),
+                    supplier ? scopedRows('purchases', filters, purchaseScope, from === to ? filters : [purchaseScope[0]]) : null
+                ]);
+                if (panel.dataset.request !== token || viewer !== currentUser || from !== document.getElementById(prefix + '_date_from').value || to !== document.getElementById(prefix + '_date_to').value) return;
+                state.expenses = replaceMatching(state.expenses, expenses, row => matchesFilters(row, filters) && matchesFilters(row, expenseScope));
+                if (supplier) state.purchasesHistory = replaceMatching(state.purchasesHistory, purchases, row => matchesFilters(row, filters) && matchesFilters(row, purchaseScope));
+                if (supplier) generateSupplierStatement(); else generateEmployeeStatement();
+            } catch (error) {
+                if (viewer === currentUser && panel.dataset.request === token) {
+                    document.getElementById(prefix + '-statement-total').textContent = 'تعذر التحميل';
+                    alert('تعذر تحميل الكشف: ' + error.message);
+                }
+            }
+        }
+        function openEmployeeStatement(empName) { document.getElementById('statement-emp-name').textContent = empName; document.getElementById('emp-statement-container').style.display = 'block'; document.getElementById('emp-statement-container').scrollIntoView({ behavior: 'smooth' }); refreshStatement('emp'); }
         function generateEmployeeStatement() {
             if(!selectedEmployeeForStatement) return;
             const dateFrom = document.getElementById('emp_date_from').value; const dateTo = document.getElementById('emp_date_to').value;
@@ -2576,10 +2843,10 @@
             });
             totalEl.textContent = formatCurrency(totalAmount);
         }
-        document.getElementById('btn-filter-emp-statement').addEventListener('click', generateEmployeeStatement);
+        document.getElementById('btn-filter-emp-statement').addEventListener('click', () => refreshStatement('emp'));
         document.getElementById('btn-close-statement').addEventListener('click', () => document.getElementById('emp-statement-container').style.display = 'none');
 
-        function openSupplierStatement(supName) { document.getElementById('statement-supplier-name').textContent = supName; document.getElementById('supplier-statement-container').style.display = 'block'; document.getElementById('supplier-statement-container').scrollIntoView({ behavior: 'smooth' }); generateSupplierStatement(); }
+        function openSupplierStatement(supName) { document.getElementById('statement-supplier-name').textContent = supName; document.getElementById('supplier-statement-container').style.display = 'block'; document.getElementById('supplier-statement-container').scrollIntoView({ behavior: 'smooth' }); refreshStatement('sup'); }
         function generateSupplierStatement() {
             if(!selectedSupplierForStatement) return;
             const dateFrom = document.getElementById('sup_date_from').value; const dateTo = document.getElementById('sup_date_to').value;
@@ -2605,7 +2872,7 @@
             });
             totalEl.textContent = formatCurrency(netBalance); totalEl.className = netBalance > 0 ? 'text-danger' : 'text-success';
         }
-        document.getElementById('btn-filter-sup-statement').addEventListener('click', generateSupplierStatement);
+        document.getElementById('btn-filter-sup-statement').addEventListener('click', () => refreshStatement('sup'));
         document.getElementById('btn-close-supplier-statement').addEventListener('click', () => document.getElementById('supplier-statement-container').style.display = 'none');
 
         // إضافة حقل الخصم لقائمة الأحداث
@@ -2614,6 +2881,7 @@
                 if(id === 'global-date') ['sales_date', 'exp_date', 'exp_filter_date', 'adv_date', 'pur_date', 'debt_date'].forEach(d => document.getElementById(d).value = e.target.value);
                 if(id === 'sales_date') document.getElementById('exp_filter_date').value = e.target.value;
                 updateDailyUI(id !== 'sales_date' && id !== 'global-date');
+                if (id === 'sales_date' || id === 'global-date') refreshDrawer();
             });
         });
 
@@ -2633,26 +2901,23 @@
             const discount = parseAmountValue(document.getElementById('sales_discount').value); // حقل الخصم
 
             const key = closeKey();
+            const readStats = {checks:0};
+            const reviewedOpening = openingCash(date, key);
+            const reviewedExpenses = drawerExpense(date, key);
+            ++closingRefresh;
             const carry_out = parseAmountValue(document.getElementById('carry_out').value);
             if (!Number.isSafeInteger(carry_out) || carry_out < 0) return alert('أدخل مبلغاً مدوراً صحيحاً بالدينار.');
             try {
-                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
-                    const previous = adjacentDate(date, -1);
-                    const [sales, expenses] = await Promise.all([
-                        firebaseDb.collection('sales').where('date', 'in', [previous, date]).get(),
-                        firebaseDb.collection('expenses').where('date', '==', date).get()
-                    ]);
-                    state.salesRecords = state.salesRecords.filter(row => row.date !== date && row.date !== previous)
-                        .concat(sales.docs.map(doc => ({...doc.data(), _docId:doc.id})));
-                    state.expenses = state.expenses.filter(row => row.date !== date)
-                        .concat(expenses.docs.map(doc => ({...doc.data(), _docId:doc.id})));
-                } else {
-                    const [sales, expenses] = await Promise.all([fbFetchTable('sales'), fbFetchTable('expenses')]);
-                    state.salesRecords = sales;
-                    state.expenses = expenses;
-                }
+                const viewer = currentUser;
+                const period = await readPeriod(date, date, true, false, key, readStats);
+                if (viewer !== currentUser || date !== document.getElementById('sales_date').value) return;
+                applyPeriod(period);
             } catch (error) { return alert('تعذر التحقق من رصيد الصندوق: ' + error.message); }
             if (date !== document.getElementById('sales_date').value || key !== closeKey()) return;
+            if (reviewedOpening !== openingCash(date, key) || reviewedExpenses !== drawerExpense(date, key)) {
+                updateDailyUI();
+                return alert('تغير رصيد الصندوق أو صرفياته. راجع المبلغ الظاهر ثم احفظ مجدداً.');
+            }
             const cashierExp = drawerExpense(date, key);
             const net_cash = total - (toters + talabaty + baly + epay + superqi + returns + canceled + delivery + discount + cashierExp); // تضمين سوبر كي والخصم
 
@@ -2677,25 +2942,52 @@
                 } else if (loadedClose || document.getElementById('close_scope').value.startsWith('saved:')) {
                     return alert('لم يعد الترحيل المحدد موجوداً.');
                 }
-                record.id = existing?.id ?? ('close_' + date + '_' + (record.cashier_key || 'all'));
+                if (key && !existing) {
+                    record.shift_sequence = 1 + state.salesRecords.reduce((max, row) => row.date === date ? Math.max(max, Number(row.shift_sequence || 0)) : max, 0);
+                } else if (existing?.shift_sequence) record.shift_sequence = existing.shift_sequence;
+                record.id = existing?.id ?? (record.shift_sequence ? 'shift_' + date + '_' + record.shift_sequence : 'close_' + date + '_all');
                 if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
                     const ref = firebaseDb.collection('sales').doc(String(existing?._docId || record.id));
                     await firebaseDb.runTransaction(async tx => {
                         const snapshot = await tx.get(ref);
+                        readStats.checks++;
                         const current = snapshot.data();
                         if (snapshot.exists !== Boolean(existing) || (current && [...closeFields,'carry_out','return_amount'].some(field => current[field] !== existing[field]))) {
                             throw new Error('تغيّر الترحيل. حدّث الصفحة وحمّل السجل من جديد.');
                         }
                         tx.set(ref, record, {merge:true});
                     });
+                } else if (!isFirebaseConfigured) {
+                    const rows = getLocalTable('sales');
+                    const index = rows.findIndex(row => String(row.id) === String(record.id));
+                    if ((index >= 0) !== Boolean(existing) || (existing && JSON.stringify(rows[index]) !== JSON.stringify(existing))) {
+                        throw new Error('تغيّر الترحيل. حدّث رصيد الصندوق ثم أعد المحاولة.');
+                    }
+                    if (index < 0) rows.push(record);
+                    else rows[index] = {...rows[index], ...record};
+                    saveLocalTable('sales', rows);
                 } else {
-                    const {error} = await supabaseClient.from('sales').upsert(record);
-                    if (error) throw error;
+                    const ref = firebaseDb.ref('sales/' + (existing?._docId || record.id));
+                    const result = await ref.transaction(current => {
+                        if (Boolean(current) !== Boolean(existing)) return;
+                        if (existing && [...closeFields,'carry_out','return_amount'].some(field => current[field] !== existing[field])) return;
+                        return {...current, ...record};
+                    });
+                    if (!result.committed) throw new Error('تغيّر الترحيل. حدّث رصيد الصندوق ثم أعد المحاولة.');
                 }
-                state.salesRecords = state.salesRecords.filter(row => !(row.date === date && (row.cashier_key || '') === record.cashier_key));
+                ++closingRefresh;
+                state.salesRecords = state.salesRecords.filter(row => !(row.date === date && String(row.cashier_key || '') === record.cashier_key));
                 state.salesRecords.push({...existing, ...record});
+                openingRowsCache = null;
+                drawerStamp = {};
                 loadedClose = null;
-                alert('تم الترحيل بنجاح.'); 
+                let message = 'تم الترحيل بنجاح.';
+                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
+                    message += '\nالمستندات التي جلبتها استعلامات الترحيل: ' + (readStats.sales + readStats.opening + readStats.expenses)
+                        + ' (تقفيلات اليوم: ' + readStats.sales + '، تقفيلات أمس: ' + readStats.opening + '، صرفيات: ' + readStats.expenses + ').'
+                        + '\nمرات فحص سجل التقفيل قبل الكتابة: ' + readStats.checks + '.';
+                }
+                alert(message); 
                 carryContext = '';
                 e.target.reset(); // تصفير جميع الحقول
                 document.getElementById('sales_date').value = document.getElementById('global-date').value; // إعادة تعيين التاريخ
@@ -2737,7 +3029,7 @@
             }
             let amount;
             if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') {
-                const balances = await fbFetchTable(balanceTable);
+                const balances = await readRows(balanceTable, [[key, '==', name]]);
                 const docKey = balances.find(row => row[key] === name)?._docId || sanitized;
                 const balanceRef = firebaseDb.collection(balanceTable).doc(docKey);
                 const entryRef = firebaseDb.collection(table).doc(String(id));
@@ -2755,7 +3047,7 @@
                 const index = balances.findIndex(row => row[key] === name);
                 amount = nextAmount(balances[index]);
                 const rows = getLocalTable(table);
-                if (rows.some(row => row.id === id)) throw new Error('أعد محاولة تسجيل الحركة.');
+                if (rows.some(row => String(row.id) === String(id))) throw new Error('أعد محاولة تسجيل الحركة.');
                 const balance = { ...balances[index], [key]: name, amount };
                 if (index < 0) balances.push(balance); else balances[index] = balance;
                 localStorage.setItem('fb_cache_' + table, JSON.stringify([...rows, entry]));
@@ -2797,7 +3089,8 @@
 
         onFormSubmit('debt-form', async (e) => {
             e.preventDefault(); const sup = document.getElementById('debt_supplier').value; const amt = parseAmountValue(document.getElementById('debt_amount').value);
-            const allowedDebt = isAdminOrSuperAdmin() ? Number(state.debts[sup] || 0) : Math.min(Number(state.debts[sup] || 0), Number(getVisibleDebtsMap()[sup] || 0));
+            if (isFirebaseConfigured && FIREBASE_DB_MODE === 'rtdb') await loadReference('debts');
+            const allowedDebt = isAdminOrSuperAdmin() ? Number(state.debts[sup] || 0) : Math.min(Number(getVisibleDebtsMap()[sup] || 0), isFirebaseConfigured && FIREBASE_DB_MODE === 'rtdb' ? Number(state.debts[sup] || 0) : Infinity);
             if (!sup || amt <= 0 || amt > allowedDebt) return alert('خطأ في المجهز أو المبلغ أكبر من الدين!');
             const record = { date: document.getElementById('debt_date').value, source: document.getElementById('debt_source').value, account: 'تسديد ديون', amount: amt, supplier: `تسديد للمجهز: ${sup}` };
             record.cashier_key = String(currentUser.id);
@@ -2860,14 +3153,6 @@
             for (const ex of myRangeDrawerExpenses) {
                 ensureDay(ex.date).drawer += Number(ex.amount) || 0;
             }
-            for (const row of myAllSales) {
-                const nextDay = adjacentDate(row.date, 1);
-                const carryVal = Number(row.carry_out || 0);
-                if (carryVal > 0 && nextDay >= dateFrom && nextDay <= dateTo) {
-                    ensureDay(nextDay).opening = carryVal;
-                }
-            }
-
             const totals = {
                 total: 0, toters: 0, talabaty: 0, baly: 0, epay: 0, superqi: 0,
                 returns: 0, canceled: 0, delivery: 0, discount: 0,
@@ -2884,7 +3169,7 @@
                 const entry = daysMap.get(date);
                 const row = entry.close;
                 const drawer = entry.drawer;
-                const opening = entry.opening || openingCash(date, myKey);
+                const opening = row ? openingCash(date, myKey) : 0;
 
                 let total = 0, toters = 0, talabaty = 0, baly = 0, epay = 0, superqi = 0;
                 let returns = 0, canceled = 0, delivery = 0, discount = 0, carry = 0;
@@ -3034,21 +3319,53 @@
             document.getElementById('crep_cash_epay').textContent = formatCurrency(totals.netCash + totals.epay + totals.superqi);
         }
 
-        async function refreshCashierReport() {
+        const reportRequests = {crep:0, rep:0};
+        const reportLoaded = {};
+        let accountListOwner = null;
+        async function refreshReportPeriod(prefix, force = false) {
             const viewer = currentUser;
-            if (!viewer) return;
+            const general = prefix === 'rep';
+            if (!viewer || (general && viewer.role !== 'admin')) return false;
+            const from = document.getElementById(prefix + '_date_from').value || getTodayStr();
+            const to = document.getElementById(prefix + '_date_to').value || getTodayStr();
+            const request = ++reportRequests[prefix];
+            const previous = reportLoaded[prefix];
+            const page = document.getElementById(general ? 'reports' : 'cashier-reports');
+            if (!force && previous?.viewer === viewer && previous.from === from && previous.to === to && Date.now() - previous.time < 30000) {
+                page.classList.remove('period-pending');
+                if (general) generateReports(); else generateCashierReport();
+                return true;
+            }
+            if (from > to) { alert('تاريخ البداية يجب أن يكون قبل أو يساوي تاريخ النهاية.'); return false; }
             try {
-                const [sales, expenses] = await Promise.all([
-                    fbFetchTable('sales'), fbFetchTable('expenses')
+                const drawerIsFresh = !force && from === to && drawerStamp.viewer === viewer && drawerStamp.date === from && Date.now() - drawerStamp.time < 30000;
+                const [period, accounts] = await Promise.all([
+                    drawerIsFresh ? null : readPeriod(from, to, force, !general), general && (force || accountListOwner !== viewer) ? fbFetchTable('users') : Promise.resolve(null)
                 ]);
-                if (currentUser !== viewer) return;
-                state.salesRecords = sales;
-                state.expenses = expenses;
-                generateCashierReport();
+                if (currentUser !== viewer || request !== reportRequests[prefix]) return false;
+                if (period) {
+                    applyPeriod(period);
+                    if (from === to && (general || !isAdminOrSuperAdmin())) drawerStamp = {viewer, date:from, time:Date.now()};
+                }
+                reportLoaded[prefix] = {viewer, from, to, time:Date.now()};
+                page.classList.remove('period-pending');
+                if (accounts) {
+                    accountListOwner = viewer;
+                    reportCashiers = new Map(accounts.filter(account => (account.role !== 'admin' || account.username === 'admin') && account.id != null && account.username)
+                        .map(account => [String(account.id), account.username]));
+                }
+                if (general) {
+                    updateCategoriesList();
+                    generateReports();
+                } else generateCashierReport();
+                return true;
             } catch (error) {
-                alert('تعذر تحديث تقرير الكاشير: ' + error.message);
+                if (currentUser === viewer && request === reportRequests[prefix]) alert('تعذر تحديث التقرير: ' + error.message);
+                return false;
             }
         }
+        function refreshCashierReport() { return refreshReportPeriod('crep'); }
+        function refreshReports() { return refreshReportPeriod('rep'); }
 
         window.setCashierReportRange = function(preset) {
             const today = getTodayStr();
@@ -3063,15 +3380,16 @@
             }
             document.getElementById('crep_date_from').value = from;
             document.getElementById('crep_date_to').value = to;
-            generateCashierReport();
+            refreshCashierReport();
         };
 
-        window.printCashierReportA4 = function(singleDate = null) {
+        window.printCashierReportA4 = async function(singleDate = null) {
             if (!currentUser) return;
             const prevTitle = document.title;
             const dateFrom = singleDate || document.getElementById('crep_date_from').value || getTodayStr();
             const dateTo = singleDate || document.getElementById('crep_date_to').value || getTodayStr();
 
+            if (!await refreshCashierReport()) return;
             if (singleDate) {
                 generateCashierReport({ from: singleDate, to: singleDate });
             } else {
@@ -3094,13 +3412,23 @@
             }, 1000);
         };
 
-        document.getElementById('btn-generate-cashier-report').addEventListener('click', refreshCashierReport);
-        document.getElementById('crep_date_from').addEventListener('change', () => generateCashierReport());
-        document.getElementById('crep_date_to').addEventListener('change', () => generateCashierReport());
+        document.getElementById('btn-generate-cashier-report').addEventListener('click', () => refreshReportPeriod('crep', true));
+        function markReportDatesChanged(prefix) {
+            ++reportRequests[prefix];
+            const page = document.getElementById(prefix === 'rep' ? 'reports' : 'cashier-reports');
+            page.classList.add('period-pending');
+        }
+        for (const prefix of ['crep', 'rep']) {
+            for (const suffix of ['from', 'to']) {
+                document.getElementById(prefix + '_date_' + suffix).addEventListener('change', () => markReportDatesChanged(prefix));
+            }
+        }
 
         let reportCashiers = new Map();
         function generateReports() {
             const dateFrom = document.getElementById('rep_date_from').value; const dateTo = document.getElementById('rep_date_to').value;
+            const loaded = reportLoaded.rep;
+            if (loaded?.viewer !== currentUser || loaded.from !== dateFrom || loaded.to !== dateTo) return;
             const accFilter = document.getElementById('rep_filter_account').value; const srcFilter = document.getElementById('rep_filter_source').value;
             // إضافة الخصم إلى متغيرات التقرير
             let rData = { total:0, toters:0, talabaty:0, baly:0, epay:0, superqi:0, returns:0, canceled:0, delivery:0, discount:0, netCash:0 };
@@ -3109,7 +3437,7 @@
             const previous = selector.value;
             const names = new Map();
             for (const row of [...state.salesRecords, ...state.expenses]) {
-                if (row.cashier_key) names.set(row.cashier_key, row.cashier_name || row.cashier_key);
+                if (row.cashier_key) names.set(String(row.cashier_key), row.cashier_name || row.cashier_key);
             }
             for (const [key, username] of reportCashiers) names.set(key, username);
             selector.options.length = 0;
@@ -3118,7 +3446,7 @@
             selector.value = names.has(previous) ? previous : '';
             const key = selector.value;
             document.getElementById('scope_caption').textContent = [selector.selectedOptions[0].text, dateFrom === dateTo ? dateFrom : [dateFrom, dateTo].filter(Boolean).join(' — ')].filter(Boolean).join(' · ');
-            const inScope = row => row.date >= dateFrom && row.date <= dateTo && (!key || row.cashier_key === key);
+            const inScope = row => row.date >= dateFrom && row.date <= dateTo && (!key || String(row.cashier_key) === key);
             const expenses = state.expenses.filter(inScope);
             const days = new Map();
             function day(date) {
@@ -3131,18 +3459,11 @@
                 entry.expense += Number(ex.amount);
                 if (ex.source === 'cashier') entry.drawer += Number(ex.amount);
             }
-            const openingByDate = new Map();
-            const priorRows = new Map();
-            for (const row of state.salesRecords) {
-                if (key && row.cashier_key !== key) continue;
-                const next = adjacentDate(row.date, 1);
-                if (next < dateFrom || next > dateTo) continue;
-                if (!priorRows.has(next)) priorRows.set(next, []);
-                priorRows.get(next).push(row);
-            }
-            for (const [date, records] of priorRows) {
-                const opening = retainedCash(records, key);
-                if (opening) { openingByDate.set(date, opening); day(date); }
+            if (!key) {
+                const dates = new Set(state.salesRecords.map(row => adjacentDate(row.date, 1)));
+                for (const date of dates) {
+                    if (date >= dateFrom && date <= dateTo && openingCash(date, '')) day(date);
+                }
             }
             const body = document.getElementById('scope_days');
             body.textContent = '';
@@ -3164,7 +3485,7 @@
                 expenseTotal += entry.expense;
                 const tr = body.insertRow();
                 const scope = !rows.length ? 'لا يوجد تقفيل' : globalClose ? 'كلي' : key ? names.get(key) : 'مجموع التقفيلات الفردية';
-                const opening = openingByDate.get(date) || 0;
+                const opening = key && !rows.length ? 0 : openingCash(date, key);
                 const carry = retainedCash(rows, key);
                 const settlement = rows.length ? formatCurrency(opening + net - carry) : 'بانتظار التقفيل';
                 const values = [date, scope, ...[total, entry.expense, entry.drawer, net, opening].map(v => formatCurrency(v)), rows.length ? formatCurrency(carry) : '—', settlement];
@@ -3466,23 +3787,7 @@
         };
 
         document.getElementById('rep_cashier').addEventListener('change', generateReports);
-        document.getElementById('btn-generate-reports').addEventListener('click', refreshReports);
-        async function refreshReports() {
-            const viewer = currentUser;
-            if (viewer?.role !== 'admin') return;
-            try {
-                const [sales, expenses, accounts] = await Promise.all([
-                    fbFetchTable('sales'), fbFetchTable('expenses'), fbFetchTable('users')
-                ]);
-                if (currentUser !== viewer) return;
-                reportCashiers = new Map(accounts
-                    .filter(account => (account.role !== 'admin' || account.username === 'admin') && account.id != null && account.username)
-                    .map(account => [String(account.id), account.username]));
-                state.salesRecords = sales;
-                state.expenses = expenses;
-                generateReports();
-            } catch (error) { alert('تعذر تحديث التقرير: ' + error.message); }
-        }
+        document.getElementById('btn-generate-reports').addEventListener('click', () => refreshReportPeriod('rep', true));
         document.getElementById('rep_report_type').addEventListener('change', generateReports);
         document.getElementById('rep_filter_account').addEventListener('change', (e) => {
             const val = e.target.value;
@@ -3544,12 +3849,77 @@
             if (link.download !== undefined) { let url = URL.createObjectURL(blob); link.setAttribute("href", url); link.setAttribute("download", filename); link.style.visibility = 'hidden'; document.body.appendChild(link); link.click(); document.body.removeChild(link); }
         };
 
+        // Update the entry and its balance adjustments together, using current server balances.
+        async function changeFirestoreEntry(table, row, patch) {
+            const viewer = currentUser;
+            const updates = new Map();
+            function addBalance(entry, factor) {
+                let target, name, sign = 1;
+                if (table === 'purchases') { target = 'debts'; name = entry.supplier; }
+                else if (entry.account === 'سحب من الراتب') { target = 'employees'; name = entry.supplier; }
+                else if (entry.account === 'تسديد ديون') {
+                    target = 'debts';
+                    name = String(entry.supplier || '').replace(/^تسديد للمجهز: /, '');
+                    sign = -1;
+                } else return;
+                if (!name || !Number.isFinite(Number(entry.amount))) throw new Error('تحقق من اسم الحساب والمبلغ.');
+                const key = JSON.stringify([target, name]);
+                const change = updates.get(key) || {target, name, delta:0};
+                change.delta += factor * sign * Number(entry.amount);
+                updates.set(key, change);
+            }
+            addBalance(row, -1);
+            if (patch) addBalance({...row, ...patch}, 1);
+            const changes = [...updates.values()].filter(change => change.delta !== 0);
+            await Promise.all(changes.map(async change => {
+                const field = PRIMARY_KEYS[change.target];
+                const found = await readRows(change.target, [[field, '==', change.name]]);
+                if (found.length > 1) throw new Error('يوجد أكثر من سجل لهذا الحساب.');
+                const key = found[0]?._docId || change.name.replace(/[.#$\[\]\/]/g, '_');
+                change.ref = firebaseDb.collection(change.target).doc(key);
+            }));
+            if (new Set(changes.map(change => change.ref.path)).size !== changes.length) throw new Error('يوجد تعارض بين اسمي الحسابين.');
+            const ref = firebaseDb.collection(table).doc(String(row._docId ?? row.id));
+            const balances = await firebaseDb.runTransaction(async tx => {
+                if (viewer !== currentUser) throw new Error('تغيّر حساب المستخدم.');
+                const [snapshot, ...accounts] = await Promise.all([ref, ...changes.map(c => c.ref)].map(r => tx.get(r)));
+                const saved = snapshot.data();
+                if (!saved || ['id','date','account','supplier','amount','source','cashier_key'].some(k => saved[k] !== row[k])) {
+                    throw new Error('تغيّر السجل. حدّث الكشف ثم أعد المحاولة.');
+                }
+                const amounts = changes.map((change, i) => {
+                    const account = accounts[i].data();
+                    if (account && account[PRIMARY_KEYS[change.target]] !== change.name) throw new Error('تعارض في اسم الحساب.');
+                    const amount = Number(account?.amount ?? 0) + change.delta;
+                    if (!Number.isFinite(amount) || (!account && change.delta < 0)) throw new Error('تحقق من رصيد الحساب المرتبط بالسجل.');
+                    return amount;
+                });
+                if (patch) tx.update(ref, patch); else tx.delete(ref);
+                changes.forEach((change, i) => tx.set(change.ref, {
+                    [PRIMARY_KEYS[change.target]]:change.name, amount:amounts[i]
+                }, {merge:true}));
+                return amounts;
+            });
+            if (currentUser !== viewer) return;
+            changes.forEach((change, i) => { state[change.target][change.name] = balances[i]; });
+            const rows = table === 'expenses' ? 'expenses' : 'purchasesHistory';
+            state[rows] = patch ? state[rows].map(item => String(item.id) === String(row.id) ? {...item, ...patch} : item)
+                : state[rows].filter(item => String(item.id) !== String(row.id));
+            closeEditModal();
+            updateDailyUI();
+            if (selectedEmployeeForStatement) generateEmployeeStatement();
+            if (selectedSupplierForStatement) generateSupplierStatement();
+        }
+
         window.deleteExpense = async function(id) {
             if (!isSuperAdmin()) return alert('تعديل الصرفيات المرحلة من صلاحية السوبر أدمن فقط.');
             if(!confirm("⚠️ تأكيد الحذف نهائياً؟")) return;
-            const expIndex = state.expenses.findIndex(e => e.id === id); if(expIndex === -1) return alert("يرجى تحديث الصفحة والمحاولة.");
+            const expIndex = state.expenses.findIndex(e => String(e.id) === String(id)); if(expIndex === -1) return alert("يرجى تحديث الصفحة والمحاولة.");
             const ex = state.expenses[expIndex];
             try {
+                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') return await changeFirestoreEntry('expenses', ex, null);
+                if (ex.account === 'سحب من الراتب') await loadReference('employees');
+                if (ex.account === 'تسديد ديون') await loadReference('debts');
                 await supabaseClient.from('expenses').delete().eq('id', id);
                 if (ex.account === 'سحب من الراتب' && state.employees[ex.supplier] !== undefined) {
                     state.employees[ex.supplier] -= Number(ex.amount); await supabaseClient.from('employees').upsert([{ employee_name: ex.supplier, amount: state.employees[ex.supplier] }]);
@@ -3557,28 +3927,32 @@
                     const supName = ex.supplier.replace('تسديد للمجهز: ', '');
                     if (state.debts[supName] !== undefined) { state.debts[supName] += Number(ex.amount); await supabaseClient.from('debts').upsert([{ supplier_name: supName, amount: state.debts[supName] }]); }
                 }
-                state.expenses.splice(expIndex, 1); updateDailyUI(); if(selectedEmployeeForStatement) generateEmployeeStatement(); if(selectedSupplierForStatement) generateSupplierStatement();
-            } catch (error) { alert("حدث خطأ أثناء الحذف."); }
+                state.expenses = state.expenses.filter(row => String(row.id) !== String(id)); updateDailyUI(); if(selectedEmployeeForStatement) generateEmployeeStatement(); if(selectedSupplierForStatement) generateSupplierStatement();
+            } catch (error) { alert('تعذر الحذف: ' + error.message); }
         };
 
         window.deletePurchase = async function(id) {
             if(currentUser.role !== 'admin') return alert("صلاحيات المدير فقط!");
             if(!confirm("⚠️ تأكيد حذف فاتورة الشراء؟")) return;
-            const purIndex = state.purchasesHistory.findIndex(p => p.id === id); if(purIndex === -1) return alert("يرجى تحديث الصفحة والمحاولة.");
+            const purIndex = state.purchasesHistory.findIndex(p => String(p.id) === String(id)); if(purIndex === -1) return alert("يرجى تحديث الصفحة والمحاولة.");
             const p = state.purchasesHistory[purIndex];
             try {
+                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') return await changeFirestoreEntry('purchases', p, null);
+                await loadReference('debts');
                 await supabaseClient.from('purchases').delete().eq('id', id);
                 if (state.debts[p.supplier] !== undefined) {
                     state.debts[p.supplier] -= Number(p.amount); await supabaseClient.from('debts').upsert([{ supplier_name: p.supplier, amount: state.debts[p.supplier] }]);
                 }
-                state.purchasesHistory.splice(purIndex, 1); updateDailyUI(); if(selectedSupplierForStatement) generateSupplierStatement();
-            } catch (error) { alert("حدث خطأ أثناء الحذف."); }
+                state.purchasesHistory = state.purchasesHistory.filter(row => String(row.id) !== String(id)); updateDailyUI(); if(selectedSupplierForStatement) generateSupplierStatement();
+            } catch (error) { alert('تعذر الحذف: ' + error.message); }
         };
 
         // ================= دوال التعديل =================
-        window.openEditExpenseModal = function(id) {
+        window.openEditExpenseModal = async function(id) {
             if (!isSuperAdmin()) return alert('تعديل الصرفيات المرحلة من صلاحية السوبر أدمن فقط.');
-            const ex = state.expenses.find(e => e.id === id);
+            try { await loadReference('categories'); }
+            catch (error) { return alert('تعذر تحميل التصنيفات: ' + error.message); }
+            const ex = state.expenses.find(e => String(e.id) === String(id));
             if(!ex) return alert("الرمز غير موجود.");
             document.getElementById('edit_type').value = 'expense';
             document.getElementById('edit_id').value = id;
@@ -3598,7 +3972,7 @@
 
         window.openEditPurchaseModal = function(id) {
             if(currentUser.role !== 'admin') return alert("صلاحيات المدير فقط!");
-            const p = state.purchasesHistory.find(item => item.id === id);
+            const p = state.purchasesHistory.find(item => String(item.id) === String(id));
             if(!p) return alert("الرمز غير موجود.");
             document.getElementById('edit_type').value = 'purchase';
             document.getElementById('edit_id').value = id;
@@ -3631,9 +4005,13 @@
                 const newAccount = document.getElementById('edit_account').value.trim();
                 const newSupplier = document.getElementById('edit_supplier').value.trim();
 
-                const expIndex = state.expenses.findIndex(e => e.id === id);
+                const expIndex = state.expenses.findIndex(e => String(e.id) === String(id));
                 if (expIndex === -1) return;
                 const oldEx = state.expenses[expIndex];
+                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') return await changeFirestoreEntry('expenses', oldEx, {date:newDate, source:newSource, account:newAccount, amount:newAmount, supplier:newSupplier});
+                const accounts = [newAccount, oldEx.account];
+                if (accounts.includes('سحب من الراتب')) await loadReference('employees');
+                if (accounts.includes('تسديد ديون')) await loadReference('debts');
 
                 document.getElementById('loader').style.display = 'flex';
                 try {
@@ -3676,9 +4054,11 @@
 
             } else if (type === 'purchase') {
                 const newSupplier = document.getElementById('edit_supplier').value.trim();
-                const purIndex = state.purchasesHistory.findIndex(p => p.id === id);
+                const purIndex = state.purchasesHistory.findIndex(p => String(p.id) === String(id));
                 if (purIndex === -1) return;
                 const oldP = state.purchasesHistory[purIndex];
+                if (isFirebaseConfigured && FIREBASE_DB_MODE === 'firestore') return await changeFirestoreEntry('purchases', oldP, {date:newDate, amount:newAmount, supplier:newSupplier});
+                await loadReference('debts');
 
                 document.getElementById('loader').style.display = 'flex';
                 try {
